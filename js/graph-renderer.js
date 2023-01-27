@@ -1,6 +1,7 @@
 /**
- * EQUATION EXPLORER - Renderizador de Grafo Interactivo por Fuerzas
- * Canvas HTML5 de alto rendimiento, simulación física Verlet/Euler y visualización científica.
+ * EQUATION EXPLORER - Renderizador de Grafo Interactivo en Canvas 2D
+ * Visualización geométrica sobria adaptable a tema Claro (#ffffff) y Oscuro (#000000).
+ * Dedicado al dominio público (CC0 1.0 Universal).
  */
 
 class PhysicsGraphRenderer {
@@ -13,52 +14,107 @@ class PhysicsGraphRenderer {
       onNodeHover: null
     }, options);
 
-    // Estado de la cámara y vista
+    // Cámara
     this.panX = 0;
     this.panY = 0;
     this.zoom = 1.0;
-    this.minZoom = 0.2;
+    this.minZoom = 0.25;
     this.maxZoom = 4.0;
 
-    // Estado de interacción de ratón
+    // Interacción
     this.isDragging = false;
+    this.didMove = false;
     this.draggedNode = null;
     this.hoveredNode = null;
     this.selectedNode = null;
     this.lastMouseX = 0;
     this.lastMouseY = 0;
+    this.downX = 0;
+    this.downY = 0;
 
-    // Resaltado de camino (Solving Path / Derivation Path)
+    // Resaltado de caminos
     this.highlightedNodeIds = new Set();
     this.highlightedEdgeKeys = new Set();
-    this.pulseTime = 0;
 
-    // Simulación física
+    // Simulación
     this.simNodes = [];
     this.simEdges = [];
     this.isRunning = true;
-    this.alpha = 1.0; // Temperatura/energía de simulación
-    this.alphaDecay = 0.992;
+    this.alpha = 1.0;
+    this.alphaDecay = 0.99;
     this.alphaMin = 0.002;
 
+    this.palette = this.readThemePalette();
+
+    this.resize();
     this.initGraphData();
     this.setupEvents();
-    this.resize();
     this.centerGraph();
     this.animate();
+  }
+
+  readThemePalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const g = (name, fallback) => (cs.getPropertyValue(name) || '').trim() || fallback;
+    return {
+      bg: g('--canvas-bg', '#ffffff'),
+      grid: g('--canvas-grid', '#eeeeee'),
+      axis: g('--canvas-axis', '#d0d0d0'),
+      edge: g('--canvas-edge', '#c8c8c8'),
+      edgeDerivation: g('--canvas-edge-derivation', '#444444'),
+      edgeActive: g('--canvas-edge-active', '#000000'),
+      edgeHighlight: g('--canvas-edge-highlight', '#004499'),
+      text: g('--canvas-text', '#000000'),
+      textMuted: g('--canvas-text-muted', '#4a4a4a'),
+      tooltipBg: g('--canvas-tooltip-bg', '#ffffff'),
+      tooltipBorder: g('--canvas-tooltip-border', '#000000'),
+      nodeInner: g('--node-inner-text', '#ffffff'),
+      mech: g('--node-mech', '#1a4d8f'),
+      thermo: g('--node-thermo', '#9b1c1c'),
+      em: g('--node-em', '#14532d'),
+      rel: g('--node-rel', '#5b21b6'),
+      qtyFill: g('--node-qty-fill', '#ffffff'),
+      qtyStroke: g('--node-qty-stroke', '#000000'),
+      constFill: g('--node-const', '#000000'),
+      assumpStroke: g('--node-assump', '#666666'),
+      fontSerif: g('--font-serif', 'Georgia, "Times New Roman", serif'),
+      fontMono: g('--font-mono', 'Consolas, "Courier New", monospace')
+    };
+  }
+
+  refreshTheme() {
+    this.palette = this.readThemePalette();
+    this.render();
   }
 
   initGraphData(domainFilter = 'all', searchQuery = '') {
     const { nodes, edges } = this.engine.filterGraph(domainFilter, searchQuery);
 
-    // Mapeo de nodos para simulación
+    const domainSector = {
+      Mechanics: 0,
+      Thermodynamics: Math.PI * 0.5,
+      Electromagnetism: Math.PI,
+      Relativity: Math.PI * 1.5
+    };
+
     const nodeMap = new Map();
     this.simNodes = nodes.map((n, i) => {
-      // Posición inicial radial dispersa por tipo y dominio
-      const angle = (i / Math.max(1, nodes.length)) * Math.PI * 2;
-      let radius = 280 + Math.random() * 200;
-      if (n.type === 'quantity') radius = 180 + Math.random() * 80;
-      if (n.type === 'constant') radius = 100 + Math.random() * 60;
+      // Distribución determinista por dominio y tipo
+      const frac = (i % 37) / 37;
+      let angle = (i / Math.max(1, nodes.length)) * Math.PI * 2;
+      let radius = 260 + (i % 7) * 28;
+
+      if (n.type === 'equation') {
+        const baseAngle = domainSector[n.domain] ?? 0;
+        angle = baseAngle + (frac - 0.5) * 1.35;
+        radius = 220 + (i % 9) * 32;
+      } else if (n.type === 'quantity') {
+        radius = 120 + (i % 5) * 26;
+      } else if (n.type === 'constant') {
+        radius = 75 + (i % 4) * 18;
+      } else {
+        radius = 340 + (i % 4) * 20;
+      }
 
       const simNode = {
         id: n.id,
@@ -72,7 +128,7 @@ class PhysicsGraphRenderer {
         y: Math.sin(angle) * radius,
         vx: 0,
         vy: 0,
-        radius: n.type === 'equation' ? 16 : (n.type === 'quantity' ? 14 : 10),
+        radius: n.type === 'equation' ? 14 : (n.type === 'quantity' ? 13 : (n.type === 'constant' ? 11 : 9)),
         pinned: false
       };
       nodeMap.set(n.id, simNode);
@@ -94,33 +150,42 @@ class PhysicsGraphRenderer {
       }
     }
 
-    this.alpha = 1.0; // Despertar simulación
+    // Pre-calentar la simulación para que arranque estable y legible
+    this.alpha = 1.0;
+    const prevRun = this.isRunning;
+    this.isRunning = true;
+    for (let step = 0; step < 55; step++) {
+      this.updatePhysics();
+    }
+    this.isRunning = prevRun;
   }
 
   resize() {
     const rect = this.canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
-    this.width = rect.width;
-    this.height = rect.height;
+    this.width = Math.max(300, rect.width || this.canvas.parentElement?.clientWidth || 800);
+    this.height = Math.max(300, rect.height || this.canvas.parentElement?.clientHeight || 560);
 
-    this.canvas.width = this.width * dpr;
-    this.canvas.height = this.height * dpr;
-    this.ctx.resetTransform();
-    this.ctx.scale(dpr, dpr);
+    this.canvas.width = Math.round(this.width * dpr);
+    this.canvas.height = Math.round(this.height * dpr);
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   setupEvents() {
     window.addEventListener('resize', () => {
       this.resize();
+      this.render();
     });
 
-    // Mousedown
     this.canvas.addEventListener('mousedown', (e) => {
       const rect = this.canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
       this.lastMouseX = mx;
       this.lastMouseY = my;
+      this.downX = mx;
+      this.downY = my;
+      this.didMove = false;
 
       const worldPos = this.screenToWorld(mx, my);
       const clickedNode = this.findNodeAt(worldPos.x, worldPos.y);
@@ -128,13 +193,13 @@ class PhysicsGraphRenderer {
       if (clickedNode) {
         this.draggedNode = clickedNode;
         clickedNode.pinned = true;
-        this.alpha = 0.5; // Reactivar movimiento
+        this.alpha = Math.max(this.alpha, 0.35);
       } else {
         this.isDragging = true;
+        this.canvas.style.cursor = 'grabbing';
       }
     });
 
-    // Mousemove
     this.canvas.addEventListener('mousemove', (e) => {
       const rect = this.canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
@@ -144,20 +209,23 @@ class PhysicsGraphRenderer {
       this.lastMouseX = mx;
       this.lastMouseY = my;
 
+      if (Math.hypot(mx - this.downX, my - this.downY) > 4) {
+        this.didMove = true;
+      }
+
       const worldPos = this.screenToWorld(mx, my);
 
       if (this.draggedNode) {
         this.draggedNode.x = worldPos.x;
         this.draggedNode.y = worldPos.y;
-        this.alpha = 0.3;
+        this.alpha = Math.max(this.alpha, 0.2);
       } else if (this.isDragging) {
         this.panX += dx;
         this.panY += dy;
       } else {
-        // Detección de hover
         const prevHover = this.hoveredNode;
         this.hoveredNode = this.findNodeAt(worldPos.x, worldPos.y);
-        this.canvas.style.cursor = this.hoveredNode ? 'pointer' : (this.isDragging ? 'grabbing' : 'default');
+        this.canvas.style.cursor = this.hoveredNode ? 'pointer' : 'grab';
 
         if (this.hoveredNode !== prevHover && this.options.onNodeHover) {
           this.options.onNodeHover(this.hoveredNode);
@@ -165,17 +233,19 @@ class PhysicsGraphRenderer {
       }
     });
 
-    // Mouseup
     window.addEventListener('mouseup', () => {
       if (this.draggedNode) {
         this.draggedNode.pinned = false;
         this.draggedNode = null;
       }
-      this.isDragging = false;
+      if (this.isDragging) {
+        this.isDragging = false;
+        this.canvas.style.cursor = this.hoveredNode ? 'pointer' : 'grab';
+      }
     });
 
-    // Click selección
     this.canvas.addEventListener('click', (e) => {
+      if (this.didMove) return;
       const rect = this.canvas.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
@@ -188,7 +258,6 @@ class PhysicsGraphRenderer {
       }
     });
 
-    // Wheel zoom
     this.canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
       const rect = this.canvas.getBoundingClientRect();
@@ -198,7 +267,6 @@ class PhysicsGraphRenderer {
       const zoomFactor = e.deltaY < 0 ? 1.12 : 0.89;
       const newZoom = Math.min(this.maxZoom, Math.max(this.minZoom, this.zoom * zoomFactor));
 
-      // Zoom centrado en el puntero
       this.panX = mx - (mx - this.panX) * (newZoom / this.zoom);
       this.panY = my - (my - this.panY) * (newZoom / this.zoom);
       this.zoom = newZoom;
@@ -223,7 +291,7 @@ class PhysicsGraphRenderer {
     for (let i = this.simNodes.length - 1; i >= 0; i--) {
       const n = this.simNodes[i];
       const dist = Math.hypot(n.x - wx, n.y - wy);
-      if (dist <= n.radius + 6) {
+      if (dist <= n.radius + 5) {
         return n;
       }
     }
@@ -248,15 +316,37 @@ class PhysicsGraphRenderer {
       if (n.y > maxY) maxY = n.y;
     }
 
-    const graphWidth = maxX - minX + 160;
-    const graphHeight = maxY - minY + 160;
+    const graphWidth = maxX - minX + 140;
+    const graphHeight = maxY - minY + 140;
     const midX = (minX + maxX) / 2;
     const midY = (minY + maxY) / 2;
 
-    const scaleX = (this.width * 0.85) / Math.max(100, graphWidth);
-    const scaleY = (this.height * 0.85) / Math.max(100, graphHeight);
-    this.zoom = Math.min(1.4, Math.max(0.4, Math.min(scaleX, scaleY)));
+    const scaleX = (this.width * 0.88) / Math.max(120, graphWidth);
+    const scaleY = (this.height * 0.88) / Math.max(120, graphHeight);
+    this.zoom = Math.min(1.5, Math.max(0.35, Math.min(scaleX, scaleY)));
 
+    this.panX = this.width / 2 - midX * this.zoom;
+    this.panY = this.height / 2 - midY * this.zoom;
+  }
+
+  focusNodes(nodeIds) {
+    const targets = this.simNodes.filter(n => nodeIds.includes(n.id));
+    if (targets.length === 0) return;
+
+    let minX = Infinity, maxX = -Infinity;
+    let minY = Infinity, maxY = -Infinity;
+    for (const n of targets) {
+      if (n.x < minX) minX = n.x;
+      if (n.x > maxX) maxX = n.x;
+      if (n.y < minY) minY = n.y;
+      if (n.y > maxY) maxY = n.y;
+    }
+
+    const midX = (minX + maxX) / 2;
+    const midY = (minY + maxY) / 2;
+    const w = Math.max(180, maxX - minX + 140);
+    const h = Math.max(180, maxY - minY + 140);
+    this.zoom = Math.min(1.6, Math.max(0.55, Math.min((this.width * 0.72) / w, (this.height * 0.72) / h)));
     this.panX = this.width / 2 - midX * this.zoom;
     this.panY = this.height / 2 - midY * this.zoom;
   }
@@ -264,7 +354,9 @@ class PhysicsGraphRenderer {
   setHighlightPath(nodeIds = [], edgeKeys = []) {
     this.highlightedNodeIds = new Set(nodeIds);
     this.highlightedEdgeKeys = new Set(edgeKeys);
-    this.alpha = 0.4; // Reactivar movimiento leve para llamar atención
+    if (nodeIds.length > 0) {
+      this.focusNodes(nodeIds);
+    }
   }
 
   clearHighlight() {
@@ -275,22 +367,21 @@ class PhysicsGraphRenderer {
   updatePhysics() {
     if (!this.isRunning || this.alpha < this.alphaMin) return;
 
-    const kRepel = 1200 * this.alpha;
-    const kSpring = 0.045;
-    const baseLength = 90;
-    const kGravity = 0.02 * this.alpha;
-    const damping = 0.86;
+    const kRepel = 1150 * this.alpha;
+    const kSpring = 0.042;
+    const baseLength = 92;
+    const kGravity = 0.018 * this.alpha;
+    const damping = 0.85;
 
     const n = this.simNodes.length;
 
-    // 1. Repulsión electrostática mutua O(N^2) o cuadriculada
     for (let i = 0; i < n; i++) {
       const n1 = this.simNodes[i];
       for (let j = i + 1; j < n; j++) {
         const n2 = this.simNodes[j];
         const dx = n2.x - n1.x;
         const dy = n2.y - n1.y;
-        const distSq = dx * dx + dy * dy + 100;
+        const distSq = dx * dx + dy * dy + 110;
         const dist = Math.sqrt(distSq);
 
         const force = kRepel / distSq;
@@ -302,7 +393,6 @@ class PhysicsGraphRenderer {
       }
     }
 
-    // 2. Atracción elástica por resortes (Hooke) a lo largo de las aristas
     for (const e of this.simEdges) {
       const u = e.source;
       const v = e.target;
@@ -310,10 +400,9 @@ class PhysicsGraphRenderer {
       const dy = v.y - u.y;
       const dist = Math.hypot(dx, dy) || 1;
 
-      // Distancia de reposo adaptada al tipo de relación
       let targetLen = baseLength;
-      if (e.relation === 'derives_to' || e.relation === 'derives_from') targetLen = 130;
-      if (e.relation === 'has_constant') targetLen = 65;
+      if (e.relation === 'derives_to' || e.relation === 'derives_from') targetLen = 128;
+      if (e.relation === 'has_constant') targetLen = 68;
 
       const delta = dist - targetLen;
       const force = delta * kSpring;
@@ -324,7 +413,6 @@ class PhysicsGraphRenderer {
       if (!v.pinned) { v.vx -= fx; v.vy -= fy; }
     }
 
-    // 3. Gravedad central hacia el origen (0,0) y amortiguamiento
     for (const node of this.simNodes) {
       if (!node.pinned) {
         node.vx -= node.x * kGravity;
@@ -342,7 +430,6 @@ class PhysicsGraphRenderer {
   }
 
   animate() {
-    this.pulseTime += 0.05;
     this.updatePhysics();
     this.render();
     requestAnimationFrame(() => this.animate());
@@ -350,34 +437,32 @@ class PhysicsGraphRenderer {
 
   render() {
     const ctx = this.ctx;
+    const p = this.palette;
+
     ctx.save();
-    ctx.clearRect(0, 0, this.width, this.height);
+    ctx.fillStyle = p.bg;
+    ctx.fillRect(0, 0, this.width, this.height);
 
-    // Fondo científico: rejilla isométrica / cartesiana suave
-    this.renderGrid(ctx);
+    this.renderGrid(ctx, p);
 
-    // Transformación de cámara (Pan & Zoom)
     ctx.translate(this.panX, this.panY);
     ctx.scale(this.zoom, this.zoom);
 
-    // Renderizado de Aristas
-    this.renderEdges(ctx);
-
-    // Renderizado de Nodos
-    this.renderNodes(ctx);
+    this.renderEdges(ctx, p);
+    this.renderNodes(ctx, p);
 
     ctx.restore();
 
-    // Renderizado de Mini-HUD / Indicador de estado
-    this.renderHUD(ctx);
+    this.renderHUD(ctx, p);
   }
 
-  renderGrid(ctx) {
-    const step = 40 * this.zoom;
+  renderGrid(ctx, p) {
+    const step = 48 * this.zoom;
+    if (step < 14) return;
     const startX = (this.panX % step) - step;
     const startY = (this.panY % step) - step;
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
+    ctx.strokeStyle = p.grid;
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let x = startX; x < this.width + step; x += step) {
@@ -390,9 +475,8 @@ class PhysicsGraphRenderer {
     }
     ctx.stroke();
 
-    // Ejes ortogonales centrales
     const origin = this.worldToScreen(0, 0);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.strokeStyle = p.axis;
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(origin.x, 0);
@@ -402,60 +486,64 @@ class PhysicsGraphRenderer {
     ctx.stroke();
   }
 
-  renderEdges(ctx) {
+  renderEdges(ctx, p) {
+    const hasHighlight = this.highlightedNodeIds.size > 0;
+
     for (const e of this.simEdges) {
+      // Evitar dibujar doble arista en el par bipartito (has_variable + used_in)
+      if (e.relation === 'used_in' || e.relation === 'derives_from' || e.relation === 'assumed_by') {
+        continue;
+      }
+
       const u = e.source;
       const v = e.target;
-      const isHighlighted = this.highlightedEdgeKeys.has(e.key) ||
-                            (this.highlightedNodeIds.has(u.id) && this.highlightedNodeIds.has(v.id));
+      const isHighlighted =
+        this.highlightedEdgeKeys.has(e.key) ||
+        (this.highlightedNodeIds.has(u.id) && this.highlightedNodeIds.has(v.id));
 
       const isDerivation = e.relation === 'derives_to';
-      const isConnectedToSelected = (this.selectedNode && (u.id === this.selectedNode.id || v.id === this.selectedNode.id)) ||
-                                   (this.hoveredNode && (u.id === this.hoveredNode.id || v.id === this.hoveredNode.id));
+      const isConnectedToSelected =
+        (this.selectedNode && (u.id === this.selectedNode.id || v.id === this.selectedNode.id)) ||
+        (this.hoveredNode && (u.id === this.hoveredNode.id || v.id === this.hoveredNode.id));
 
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(u.x, u.y);
 
       if (isHighlighted) {
-        // Arista resaltada con pulso neón
-        const pulse = 0.7 + Math.sin(this.pulseTime * 4) * 0.3;
-        ctx.strokeStyle = `rgba(56, 189, 248, ${pulse})`;
-        ctx.lineWidth = 3.5;
-        ctx.shadowColor = '#38bdf8';
-        ctx.shadowBlur = 10;
+        ctx.strokeStyle = p.edgeHighlight;
+        ctx.lineWidth = 2.6;
         ctx.lineTo(v.x, v.y);
         ctx.stroke();
-
-        // Flecha de derivación resaltada
         if (isDerivation) {
-          this.drawArrow(ctx, u.x, u.y, v.x, v.y, v.radius + 2, '#38bdf8', 12);
+          this.drawArrow(ctx, u.x, u.y, v.x, v.y, v.radius + 2, p.edgeHighlight, 10);
         }
       } else if (isConnectedToSelected) {
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
-        ctx.lineWidth = 2.0;
+        ctx.strokeStyle = p.edgeActive;
+        ctx.lineWidth = 1.6;
         ctx.lineTo(v.x, v.y);
         ctx.stroke();
-
         if (isDerivation) {
-          this.drawArrow(ctx, u.x, u.y, v.x, v.y, v.radius + 2, '#ffffff', 8);
+          this.drawArrow(ctx, u.x, u.y, v.x, v.y, v.radius + 2, p.edgeActive, 8);
         }
       } else {
+        ctx.globalAlpha = hasHighlight ? 0.25 : 1.0;
         if (isDerivation) {
-          ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)'; // Dorado sutil
-          ctx.lineWidth = 1.6;
-          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = p.edgeDerivation;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 3]);
           ctx.lineTo(v.x, v.y);
           ctx.stroke();
           ctx.setLineDash([]);
-          this.drawArrow(ctx, u.x, u.y, v.x, v.y, v.radius + 2, 'rgba(245, 158, 11, 0.5)', 7);
+          this.drawArrow(ctx, u.x, u.y, v.x, v.y, v.radius + 2, p.edgeDerivation, 7);
         } else {
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
-          ctx.lineWidth = 1.0;
+          ctx.strokeStyle = p.edge;
+          ctx.lineWidth = 0.9;
           ctx.lineTo(v.x, v.y);
           ctx.stroke();
         }
       }
+
       ctx.restore();
     }
   }
@@ -476,13 +564,25 @@ class PhysicsGraphRenderer {
     ctx.restore();
   }
 
-  renderNodes(ctx) {
-    const domainColors = {
-      'Mechanics': '#f59e0b',
-      'Thermodynamics': '#ef4444',
-      'Electromagnetism': '#06b6d4',
-      'Relativity': '#a855f7'
+  formatNodeSymbol(sym) {
+    const map = {
+      gamma: 'γ',
+      epsilon_0: 'ε₀',
+      mu_0: 'μ₀',
+      k_B: 'kB',
+      Delta_U: 'ΔU'
     };
+    return map[sym] || sym;
+  }
+
+  renderNodes(ctx, p) {
+    const domainColors = {
+      Mechanics: p.mech,
+      Thermodynamics: p.thermo,
+      Electromagnetism: p.em,
+      Relativity: p.rel
+    };
+    const hasHighlight = this.highlightedNodeIds.size > 0;
 
     for (const node of this.simNodes) {
       const isSelected = this.selectedNode && this.selectedNode.id === node.id;
@@ -492,127 +592,144 @@ class PhysicsGraphRenderer {
       ctx.save();
       ctx.translate(node.x, node.y);
 
-      // Color base del nodo
-      let color = '#94a3b8';
-      if (node.type === 'equation') {
-        color = domainColors[node.domain] || '#f59e0b';
-      } else if (node.type === 'quantity') {
-        color = '#10b981'; // Esmeralda / Magnitud física
-      } else if (node.type === 'constant') {
-        color = '#eab308'; // Ámbar / Constante universal
-      } else if (node.type === 'assumption') {
-        color = '#64748b'; // Pizarra
+      if (hasHighlight && !isHighlighted && !isSelected && !isHovered) {
+        ctx.globalAlpha = 0.28;
       }
 
-      // Resplandor exterior (Aura)
-      if (isHighlighted || isSelected) {
-        const glowRadius = node.radius + 8 + Math.sin(this.pulseTime * 5) * 3;
+      // Anillo nítido para nodo seleccionado o resaltado (sin glow ni pulso)
+      if (isSelected || isHighlighted) {
         ctx.beginPath();
-        ctx.arc(0, 0, glowRadius, 0, Math.PI * 2);
-        ctx.fillStyle = isHighlighted ? 'rgba(56, 189, 248, 0.35)' : 'rgba(255, 255, 255, 0.3)';
-        ctx.fill();
+        ctx.arc(0, 0, node.radius + 5, 0, Math.PI * 2);
+        ctx.strokeStyle = isHighlighted ? p.edgeHighlight : p.text;
+        ctx.lineWidth = 2;
+        ctx.stroke();
       }
 
-      // Cuerpo del nodo
+      let fill = p.qtyFill;
+      let stroke = p.qtyStroke;
+      let innerColor = p.text;
+      let textInside = '';
+
+      if (node.type === 'equation') {
+        fill = isHighlighted ? p.edgeHighlight : (domainColors[node.domain] || p.mech);
+        stroke = p.text;
+        innerColor = p.nodeInner;
+        textInside = 'eq';
+      } else if (node.type === 'quantity') {
+        fill = isHighlighted ? p.edgeHighlight : p.qtyFill;
+        stroke = isHighlighted ? p.edgeHighlight : p.qtyStroke;
+        innerColor = isHighlighted ? p.nodeInner : p.text;
+        textInside = this.formatNodeSymbol(node.symbol);
+      } else if (node.type === 'constant') {
+        fill = isHighlighted ? p.edgeHighlight : p.constFill;
+        stroke = p.text;
+        innerColor = p.nodeInner;
+        textInside = this.formatNodeSymbol(node.symbol);
+      } else {
+        fill = p.bg;
+        stroke = p.assumpStroke;
+        innerColor = p.textMuted;
+        textInside = 'h';
+      }
+
+      // Forma geométrica diferenciada por tipo de nodo
       ctx.beginPath();
       if (node.type === 'constant') {
-        // Diamante para constantes
-        ctx.moveTo(0, -node.radius - 2);
-        ctx.lineTo(node.radius + 2, 0);
-        ctx.lineTo(0, node.radius + 2);
-        ctx.lineTo(-node.radius - 2, 0);
+        const r = node.radius + 2;
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r, 0);
+        ctx.lineTo(0, r);
+        ctx.lineTo(-r, 0);
         ctx.closePath();
+      } else if (node.type === 'quantity') {
+        const s = node.radius * 1.85;
+        ctx.rect(-s / 2, -s / 2, s, s);
       } else {
         ctx.arc(0, 0, node.radius, 0, Math.PI * 2);
       }
 
-      ctx.fillStyle = isHighlighted ? '#38bdf8' : (isSelected ? '#ffffff' : color);
-      ctx.shadowColor = color;
-      ctx.shadowBlur = (isHovered || isSelected || isHighlighted) ? 14 : 4;
+      ctx.fillStyle = fill;
       ctx.fill();
-
-      // Borde del nodo
-      ctx.lineWidth = isSelected ? 3 : 1.5;
-      ctx.strokeStyle = isSelected ? '#ffffff' : 'rgba(0,0,0,0.4)';
+      ctx.lineWidth = (isSelected || isHovered) ? 2 : 1.25;
+      ctx.strokeStyle = stroke;
       ctx.stroke();
 
-      // Símbolo o etiqueta dentro del nodo
-      let textInside = '';
-      if (node.type === 'quantity' || node.type === 'constant') {
-        textInside = node.symbol;
-      } else if (node.type === 'equation') {
-        textInside = 'eq';
-      } else {
-        textInside = 'hyp';
-      }
-
-      ctx.fillStyle = (isHighlighted || isSelected) ? '#0f172a' : '#ffffff';
-      ctx.font = `600 ${node.radius * 0.85}px "JetBrains Mono", monospace`;
+      // Símbolo interior
+      ctx.fillStyle = innerColor;
+      const fontSize = textInside.length > 2 ? Math.max(8, node.radius * 0.65) : Math.max(9, node.radius * 0.78);
+      ctx.font = `600 ${fontSize}px ${p.fontMono}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(textInside, 0, 0);
+      ctx.fillText(textInside, 0, 0.5);
 
-      // Etiqueta de texto debajo del nodo (visible con zoom adecuado o en hover/selected)
-      if (this.zoom > 0.8 || isHovered || isSelected || isHighlighted) {
-        ctx.font = '500 11px Inter, sans-serif';
-        ctx.fillStyle = isHovered ? '#ffffff' : 'rgba(255, 255, 255, 0.85)';
-        ctx.shadowBlur = 0;
+      // Etiqueta debajo del nodo (evita superposición masiva en clusters densos)
+      const isSyntheticCluster = node.type === 'equation' && /^(em_eq_|thermo_eq_|relativity_eq_)/.test(node.rawId);
+      const showLabel = hasHighlight
+        ? (isHovered || isSelected || isHighlighted)
+        : (isHovered || isSelected || (this.zoom > 1.05 && !isSyntheticCluster) || this.zoom > 2.2);
+
+      if (showLabel) {
+        ctx.font = `${(isHovered || isSelected || isHighlighted) ? '700' : '400'} 11px ${p.fontSerif}`;
+        ctx.fillStyle = p.text;
         ctx.textAlign = 'center';
-        ctx.fillText(node.label, 0, node.radius + 14);
+        ctx.textBaseline = 'top';
+        const shortLabel = node.label.length > 34 ? node.label.slice(0, 32) + '…' : node.label;
+        ctx.fillText(shortLabel, 0, node.radius + 5);
       }
 
       ctx.restore();
     }
   }
 
-  renderHUD(ctx) {
+  renderHUD(ctx, p) {
+    if (!this.hoveredNode || this.draggedNode) return;
+
     ctx.save();
-    // Tarjeta flotante de nodo hovered si existe
-    if (this.hoveredNode && !this.draggedNode) {
-      const screenPos = this.worldToScreen(this.hoveredNode.x, this.hoveredNode.y);
-      const padding = 12;
-      const tooltipW = 240;
-      const tooltipH = 75;
-      let tx = screenPos.x + 20;
-      let ty = screenPos.y - tooltipH / 2;
+    const screenPos = this.worldToScreen(this.hoveredNode.x, this.hoveredNode.y);
+    const pad = 10;
+    const tooltipW = 264;
+    const tooltipH = 66;
+    let tx = screenPos.x + 18;
+    let ty = screenPos.y - tooltipH / 2;
 
-      if (tx + tooltipW > this.width) tx = screenPos.x - tooltipW - 20;
-      if (ty < 10) ty = 10;
-      if (ty + tooltipH > this.height) ty = this.height - tooltipH - 10;
+    if (tx + tooltipW > this.width - 8) tx = screenPos.x - tooltipW - 18;
+    if (tx < 8) tx = 8;
+    if (ty < 8) ty = 8;
+    if (ty + tooltipH > this.height - 8) ty = this.height - tooltipH - 8;
 
-      // Fondo blur/glass
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(tx, ty, tooltipW, tooltipH, 8);
-      ctx.fill();
-      ctx.stroke();
+    ctx.fillStyle = p.tooltipBg;
+    ctx.strokeStyle = p.tooltipBorder;
+    ctx.lineWidth = 1;
+    ctx.fillRect(tx, ty, tooltipW, tooltipH);
+    ctx.strokeRect(tx, ty, tooltipW, tooltipH);
 
-      // Textos
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '600 12px Inter, sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(this.hoveredNode.label, tx + padding, ty + 20);
+    ctx.fillStyle = p.text;
+    ctx.font = `700 12px ${p.fontSerif}`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    const title = this.hoveredNode.label.length > 36
+      ? this.hoveredNode.label.slice(0, 34) + '…'
+      : this.hoveredNode.label;
+    ctx.fillText(title, tx + pad, ty + 9);
 
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '11px "JetBrains Mono", monospace';
-      let infoText = '';
-      if (this.hoveredNode.type === 'equation') {
-        infoText = `Dominio: ${this.hoveredNode.domain}`;
-      } else if (this.hoveredNode.type === 'quantity') {
-        infoText = `Símbolo: [${this.hoveredNode.symbol}] | Unidad: ${this.hoveredNode.data.default_unit || 'adim.'}`;
-      } else if (this.hoveredNode.type === 'constant') {
-        infoText = `Valor: ${this.hoveredNode.data.value} ${this.hoveredNode.data.unit}`;
-      } else {
-        infoText = 'Hipótesis física de validez';
-      }
-      ctx.fillText(infoText, tx + padding, ty + 40);
-
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
-      ctx.font = '10px Inter, sans-serif';
-      ctx.fillText("Hacé clic para inspeccionar detalles y fórmulas", tx + padding, ty + 60);
+    ctx.fillStyle = p.textMuted;
+    ctx.font = `11px ${p.fontMono}`;
+    let infoText = '';
+    if (this.hoveredNode.type === 'equation') {
+      infoText = `${this.hoveredNode.rawId} · ${this.hoveredNode.domain}`;
+    } else if (this.hoveredNode.type === 'quantity') {
+      infoText = `Símbolo: ${this.formatNodeSymbol(this.hoveredNode.symbol)} · SI: ${this.hoveredNode.data.default_unit || 'adim.'}`;
+    } else if (this.hoveredNode.type === 'constant') {
+      infoText = `${this.hoveredNode.data.value} ${this.hoveredNode.data.unit}`;
+    } else {
+      infoText = 'Hipótesis de validez';
     }
+    const shortInfo = infoText.length > 36 ? infoText.slice(0, 34) + '…' : infoText;
+    ctx.fillText(shortInfo, tx + pad, ty + 29);
+
+    ctx.font = `11px ${p.fontSerif}`;
+    ctx.fillText('Clic para inspeccionar', tx + pad, ty + 46);
+
     ctx.restore();
   }
 }
