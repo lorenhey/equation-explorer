@@ -1,3 +1,8 @@
+"""Motor de resolución simbólica (SymPy) y validación dimensional en unidades SI (Pint).
+
+Symbolic algebra solver (SymPy) and SI dimensional consistency validator (Pint).
+"""
+
 import sympy
 from typing import List, Dict, Any, Tuple
 from pint import UnitRegistry
@@ -10,8 +15,9 @@ class SolverEngine:
         self.registry = registry
         
     def solve_equation(self, eq_id: str, target_variable: str) -> List[sympy.Expr]:
-        """
-        Solves the specified equation for the target_variable symbolically.
+        """Despeja simbólicamente la ecuación indicada para target_variable.
+
+        Solves the specified equation for target_variable symbolically.
         """
         eq_def = self.registry.equations.get(eq_id)
         if not eq_def:
@@ -41,7 +47,8 @@ class SolverEngine:
         return solutions
         
     def evaluate_numeric(self, eq_id: str, target_variable: str, known_values: Dict[str, Any]) -> List[Any]:
-        """
+        """Evalúa numéricamente la variable objetivo a partir de valores conocidos.
+
         Numerically evaluates the target variable given known values.
         known_values mapping: local_symbol -> value (or pint Quantity)
         """
@@ -55,7 +62,8 @@ class SolverEngine:
         return results
 
     def validate_dimensions(self, eq_id: str) -> bool:
-        """
+        """Valida la consistencia dimensional de una ecuación mediante Pint.
+
         Validates the dimensional consistency of an equation using Pint.
         """
         eq = self.registry.equations.get(eq_id)

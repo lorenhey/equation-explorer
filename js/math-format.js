@@ -1,7 +1,7 @@
 /**
- * EQUATION EXPLORER - Formateador Matemático HTML/CSS sin dependencias externas
- * Convierte expresiones LaTeX/simbólicas del corpus en marcado HTML semántico.
- * Dedicado al dominio público (CC0 1.0 Universal).
+ * EQUATION EXPLORER - Formateador Matemático HTML/CSS / Dependency-Free HTML/CSS Math Formatter
+ * Convierte expresiones LaTeX/simbólicas del corpus en marcado HTML semántico / Converts LaTeX/symbolic expressions into semantic HTML.
+ * Dedicado al dominio público / Dedicated to the public domain (CC0 1.0 Universal).
  */
 
 (function () {

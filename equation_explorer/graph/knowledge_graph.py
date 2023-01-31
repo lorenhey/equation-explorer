@@ -1,3 +1,8 @@
+"""Grafo dirigido de conocimiento físico construido con NetworkX.
+
+Directed physics knowledge graph built with NetworkX.
+"""
+
 import networkx as nx
 from typing import List, Set, Dict, Optional, Tuple
 from equation_explorer.core.registry import Registry
@@ -42,7 +47,8 @@ class PhysicsGraph:
                     self.G.add_edge(eq_node, f"assumption:{a_id}", relation="assumes")
 
     def find_equations_for_target(self, known_quantities: List[str], target_quantity: str) -> List[str]:
-        """
+        """Busca ecuaciones que despejan target_quantity directamente desde known_quantities.
+
         Find equations that can solve for target_quantity directly using known_quantities.
         """
         target_node = f"quantity:{target_quantity}"
@@ -67,7 +73,8 @@ class PhysicsGraph:
         return candidate_equations
         
     def find_what_can_calculate(self, known_quantities: List[str]) -> List[str]:
-        """
+        """Devuelve los IDs de magnitudes calculables en 1 paso dadas known_quantities.
+
         Returns a list of quantity IDs that can be calculated given the known_quantities (1 step).
         """
         calculable = set()
@@ -84,6 +91,10 @@ class PhysicsGraph:
         return list(calculable)
         
     def path_between_equations(self, source_eq: str, target_eq: str) -> List[str]:
+        """Devuelve el camino dirigido más corto de derivación entre dos ecuaciones.
+
+        Returns the shortest directed derivation path between two equations.
+        """
         source_node = f"equation:{source_eq}"
         target_node = f"equation:{target_eq}"
         

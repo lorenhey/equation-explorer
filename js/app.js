@@ -1,7 +1,7 @@
 /**
- * EQUATION EXPLORER - Coordinador de Interfaz de Usuario
- * Orquesta el tema (Sistema/Claro/Oscuro), el grafo interactivo, el resolvedor y el catálogo.
- * Dedicado al dominio público (CC0 1.0 Universal).
+ * EQUATION EXPLORER - Coordinador de Interfaz de Usuario / UI Coordinator
+ * Orquesta idioma (ES/EN), tema (Sistema/Claro/Oscuro), grafo interactivo, resolvedor y catálogo.
+ * Dedicado al dominio público / Dedicated to the public domain (CC0 1.0 Universal).
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -76,8 +76,276 @@ document.addEventListener('DOMContentLoaded', () => {
 
   applyThemeMode(getSavedThemeMode(), false);
 
+  // 2b. Internacionalización offline (ES por defecto / EN)
+  const LANG_STORAGE_KEY = 'eqx-lang';
+  const langButtons = document.querySelectorAll('[data-lang-choice]');
+
+  const I18N = {
+    es: {
+      page_title: 'Equation Explorer — Grafo computable de ecuaciones físicas',
+      masthead_sub: 'v1.8.0 · SI · 137 ecuaciones',
+      nav_graph: 'Grafo causal',
+      nav_solver: 'Resolvedor e inferencia',
+      nav_catalog: 'Catálogo del corpus',
+      nav_treatise: 'Modelo formal',
+      nav_cli: 'CLI y Python (eqx)',
+      theme_label: 'Tema',
+      theme_system: 'Sistema',
+      theme_light: 'Claro',
+      theme_dark: 'Oscuro',
+      corpus_loaded: 'Corpus cargado',
+      stat_equations: 'Ecuaciones',
+      stat_quantities: 'Magnitudes',
+      stat_constants: 'Constantes',
+      stat_assumptions: 'Hipótesis',
+      link_source: 'Código fuente (GitHub)',
+      link_license: 'Licencia CC0 1.0',
+      filter_domain_aria: 'Filtrar por dominio',
+      domain_all: 'Todos (137)',
+      domain_mech: 'Mecánica',
+      domain_thermo: 'Termodinámica',
+      domain_em: 'Electromagnetismo',
+      domain_rel: 'Relatividad',
+      graph_search_ph: 'Buscar símbolo, magnitud o ecuación...',
+      graph_search_aria: 'Buscar en el grafo',
+      btn_center: 'Centrar',
+      btn_pause: 'Pausar simulación',
+      btn_resume: 'Reanudar simulación',
+      btn_clear_highlight: 'Limpiar resaltado',
+      path_summary: 'Buscar camino de derivación causal entre dos ecuaciones',
+      path_source_lbl: 'Origen:',
+      path_target_lbl: 'Destino:',
+      btn_find_path: 'Trazar camino',
+      inspector_title: 'Inspección de nodo',
+      inspector_close_aria: 'Cerrar inspector',
+      inspector_empty: 'Seleccioná cualquier nodo del grafo para consultar sus variables, unidades e hipótesis.',
+      legend_aria: 'Leyenda del grafo',
+      legend_qty: 'Magnitud',
+      legend_const: 'Constante',
+      legend_assump: 'Hipótesis',
+      legend_deriv: 'Derivación',
+      solver_h1: 'Resolvedor e inferencia causal',
+      solver_lead: 'Despeje multidireccional de ecuaciones del corpus con evaluación en unidades del SI y encadenamiento hacia adelante (forward chaining) entre magnitudes.',
+      presets_legend: 'Escenarios de referencia (8)',
+      fc_legend: 'Inferencia hacia adelante',
+      fc_hint: 'Marcá las magnitudes conocidas y elegí la incógnita objetivo:',
+      fc_target_lbl: 'Magnitud objetivo:',
+      catalog_h1: 'Catálogo del corpus',
+      catalog_lead: 'Índice completo de las 137 ecuaciones, 30 magnitudes físicas, 8 constantes universales (CODATA) y 12 hipótesis de validez.',
+      catalog_sections_aria: 'Secciones del catálogo',
+      cat_tab_eq: 'Ecuaciones (137)',
+      cat_tab_qty: 'Magnitudes (30)',
+      cat_tab_const: 'Constantes (8)',
+      cat_tab_assump: 'Hipótesis (12)',
+      cat_domain_aria: 'Filtrar ecuaciones por dominio',
+      cat_domain_all: 'Todos los dominios',
+      cat_search_ph: 'Filtrar por ID, nombre, símbolo o expresión...',
+      cat_search_aria: 'Filtrar catálogo',
+      th_domain: 'Dominio',
+      th_equation: 'Ecuación',
+      th_expression: 'Expresión',
+      th_actions: 'Acciones',
+      th_quantity: 'Magnitud',
+      th_symbol: 'Símbolo',
+      th_dimension: 'Dimensión',
+      th_si_unit: 'Unidad SI',
+      th_type: 'Tipo',
+      th_constant: 'Constante',
+      th_value: 'Valor',
+      th_reference: 'Referencia',
+      th_assumption: 'Hipótesis',
+      th_description: 'Descripción',
+      th_equations: 'Ecuaciones',
+      // Dinámicos
+      const_abbr: '(cte.)',
+      assumptions_heading: 'Hipótesis de validez',
+      derives_from: 'Deriva de',
+      default_eq_desc: 'Ecuación física registrada en el corpus.',
+      vars_and_consts: 'Variables y constantes',
+      col_sym_short: 'Símb.',
+      open_in_solver: 'Abrir en resolvedor',
+      meta_quantity: 'Magnitud física',
+      dimensionless: 'Adimensional',
+      dimless_short: 'adim.',
+      nature_label: 'Naturaleza',
+      type_vector: 'Vectorial',
+      type_scalar: 'Escalar',
+      related_eqs_qty: 'Ecuaciones donde interviene',
+      more_in_catalog: 'Y {n} ecuaciones más en el catálogo.',
+      meta_constant: 'Constante universal',
+      meta_assumption: 'Hipótesis de validez',
+      related_eqs_assump: 'Ecuaciones sujetas a esta hipótesis',
+      no_path_prefix: 'No existe un camino dirigido de derivación desde',
+      no_path_mid: 'hasta',
+      path_found: 'Camino encontrado',
+      node_singular: 'nodo',
+      node_plural: 'nodos',
+      target_already_known: 'La magnitud objetivo ya figura entre las magnitudes conocidas.',
+      no_closed_chain: 'Sin cadena cerrada hacia {target} con las magnitudes marcadas. Agregá más datos conocidos o cambiá el objetivo.',
+      solves_for: 'Despeja',
+      from_vars: 'desde:',
+      solved_in: 'Resuelto en',
+      step_singular: 'paso',
+      step_plural: 'pasos',
+      highlight_path_btn: 'Resaltar camino en el grafo',
+      evaluated_value: 'Valor evaluado',
+      steps_heading: 'Desarrollo y sustitución',
+      scenario_note: 'Nota del escenario:',
+      constants_used: 'Constantes universales empleadas',
+      val_codata: 'Valor (CODATA)',
+      active_assumptions: 'Hipótesis activas:',
+      solve_for_label: 'Despejar:',
+      corpus_equation: 'Ecuación del corpus',
+      solved_for_caption: 'Despejada para',
+      inputs_si: 'Entradas (SI)',
+      locate_in_graph: 'Ubicar ecuación en el grafo',
+      showing_count: 'Mostrando {shown} de {total} {label}',
+      lbl_equations: 'ecuaciones',
+      lbl_quantities: 'magnitudes',
+      lbl_constants: 'constantes',
+      lbl_assumptions: 'hipótesis',
+      btn_solve: 'Resolver',
+      btn_graph: 'Grafo'
+    },
+    en: {
+      page_title: 'Equation Explorer — Computable physics equation graph',
+      masthead_sub: 'v1.8.0 · SI · 137 equations',
+      nav_graph: 'Causal graph',
+      nav_solver: 'Solver & inference',
+      nav_catalog: 'Corpus catalog',
+      nav_treatise: 'Formal model',
+      nav_cli: 'CLI & Python (eqx)',
+      theme_label: 'Theme',
+      theme_system: 'System',
+      theme_light: 'Light',
+      theme_dark: 'Dark',
+      corpus_loaded: 'Loaded corpus',
+      stat_equations: 'Equations',
+      stat_quantities: 'Quantities',
+      stat_constants: 'Constants',
+      stat_assumptions: 'Assumptions',
+      link_source: 'Source code (GitHub)',
+      link_license: 'CC0 1.0 License',
+      filter_domain_aria: 'Filter by domain',
+      domain_all: 'All (137)',
+      domain_mech: 'Mechanics',
+      domain_thermo: 'Thermodynamics',
+      domain_em: 'Electromagnetism',
+      domain_rel: 'Relativity',
+      graph_search_ph: 'Search symbol, quantity, or equation...',
+      graph_search_aria: 'Search in graph',
+      btn_center: 'Center',
+      btn_pause: 'Pause simulation',
+      btn_resume: 'Resume simulation',
+      btn_clear_highlight: 'Clear highlight',
+      path_summary: 'Find causal derivation path between two equations',
+      path_source_lbl: 'Source:',
+      path_target_lbl: 'Target:',
+      btn_find_path: 'Find path',
+      inspector_title: 'Node inspector',
+      inspector_close_aria: 'Close inspector',
+      inspector_empty: 'Select any node in the graph to inspect its variables, units, and assumptions.',
+      legend_aria: 'Graph legend',
+      legend_qty: 'Quantity',
+      legend_const: 'Constant',
+      legend_assump: 'Assumption',
+      legend_deriv: 'Derivation',
+      solver_h1: 'Solver & causal inference',
+      solver_lead: 'Multidirectional equation solving in SI units with forward-chaining inference across physical quantities.',
+      presets_legend: 'Reference scenarios (8)',
+      fc_legend: 'Forward chaining',
+      fc_hint: 'Check known quantities and select the target unknown:',
+      fc_target_lbl: 'Target quantity:',
+      catalog_h1: 'Corpus catalog',
+      catalog_lead: 'Complete index of 137 equations, 30 physical quantities, 8 universal constants (CODATA), and 12 validity assumptions.',
+      catalog_sections_aria: 'Catalog sections',
+      cat_tab_eq: 'Equations (137)',
+      cat_tab_qty: 'Quantities (30)',
+      cat_tab_const: 'Constants (8)',
+      cat_tab_assump: 'Assumptions (12)',
+      cat_domain_aria: 'Filter equations by domain',
+      cat_domain_all: 'All domains',
+      cat_search_ph: 'Filter by ID, name, symbol, or expression...',
+      cat_search_aria: 'Filter catalog',
+      th_domain: 'Domain',
+      th_equation: 'Equation',
+      th_expression: 'Expression',
+      th_actions: 'Actions',
+      th_quantity: 'Quantity',
+      th_symbol: 'Symbol',
+      th_dimension: 'Dimension',
+      th_si_unit: 'SI Unit',
+      th_type: 'Type',
+      th_constant: 'Constant',
+      th_value: 'Value',
+      th_reference: 'Reference',
+      th_assumption: 'Assumption',
+      th_description: 'Description',
+      th_equations: 'Equations',
+      // Dynamic
+      const_abbr: '(const.)',
+      assumptions_heading: 'Validity assumptions',
+      derives_from: 'Derives from',
+      default_eq_desc: 'Physical equation registered in the corpus.',
+      vars_and_consts: 'Variables and constants',
+      col_sym_short: 'Sym.',
+      open_in_solver: 'Open in solver',
+      meta_quantity: 'Physical quantity',
+      dimensionless: 'Dimensionless',
+      dimless_short: 'dimless',
+      nature_label: 'Nature',
+      type_vector: 'Vector',
+      type_scalar: 'Scalar',
+      related_eqs_qty: 'Equations using this quantity',
+      more_in_catalog: 'And {n} more equations in the catalog.',
+      meta_constant: 'Universal constant',
+      meta_assumption: 'Validity assumption',
+      related_eqs_assump: 'Equations under this assumption',
+      no_path_prefix: 'No directed derivation path exists from',
+      no_path_mid: 'to',
+      path_found: 'Path found',
+      node_singular: 'node',
+      node_plural: 'nodes',
+      target_already_known: 'The target quantity is already marked as known.',
+      no_closed_chain: 'No closed derivation chain to {target} from the selected knowns. Add more known quantities or choose another target.',
+      solves_for: 'Solves',
+      from_vars: 'from:',
+      solved_in: 'Solved in',
+      step_singular: 'step',
+      step_plural: 'steps',
+      highlight_path_btn: 'Highlight path in graph',
+      evaluated_value: 'Evaluated value',
+      steps_heading: 'Steps and substitution',
+      scenario_note: 'Scenario note:',
+      constants_used: 'Universal constants used',
+      val_codata: 'Value (CODATA)',
+      active_assumptions: 'Active assumptions:',
+      solve_for_label: 'Solve for:',
+      corpus_equation: 'Corpus equation',
+      solved_for_caption: 'Solved for',
+      inputs_si: 'Inputs (SI)',
+      locate_in_graph: 'Locate equation in graph',
+      showing_count: 'Showing {shown} of {total} {label}',
+      lbl_equations: 'equations',
+      lbl_quantities: 'quantities',
+      lbl_constants: 'constants',
+      lbl_assumptions: 'assumptions',
+      btn_solve: 'Solve',
+      btn_graph: 'Graph'
+    }
+  };
+
+  function getSavedLanguage() {
+    try {
+      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch (_) {}
+    return 'es';
+  }
+
   // 3. Estado de la aplicación
   const state = {
+    lang: getSavedLanguage(),
     currentTab: 'graph',
     selectedDomain: 'all',
     searchQuery: '',
@@ -90,15 +358,41 @@ document.addEventListener('DOMContentLoaded', () => {
     activeTargetVar: 'F',
     catalogSection: 'equations',
     catalogDomain: 'all',
-    catalogQuery: ''
+    catalogQuery: '',
+    lastPathResult: null
   };
 
-  const DOMAIN_SHORT = {
-    Mechanics: 'Mecánica',
-    Thermodynamics: 'Termodinámica',
-    Electromagnetism: 'Electromagnetismo',
-    Relativity: 'Relatividad'
-  };
+  function tr(key) {
+    return (I18N[state.lang] && I18N[state.lang][key]) || I18N.es[key] || key;
+  }
+
+  function domainShort(domainKey) {
+    const map = state.lang === 'en'
+      ? { Mechanics: 'Mechanics', Thermodynamics: 'Thermodynamics', Electromagnetism: 'Electromagnetism', Relativity: 'Relativity' }
+      : { Mechanics: 'Mecánica', Thermodynamics: 'Termodinámica', Electromagnetism: 'Electromagnetismo', Relativity: 'Relatividad' };
+    return map[domainKey] || domainKey;
+  }
+
+  function locName(nameMap, fallback = '') {
+    if (!nameMap) return fallback;
+    return state.lang === 'en'
+      ? (nameMap.en || nameMap.es || fallback)
+      : (nameMap.es || nameMap.en || fallback);
+  }
+
+  function locDesc(item) {
+    if (!item) return '';
+    return state.lang === 'en'
+      ? (item.description_en || item.description || '')
+      : (item.description || item.description_en || '');
+  }
+
+  function locPreset(preset, field) {
+    if (!preset) return '';
+    return state.lang === 'en'
+      ? (preset[`${field}_en`] || preset[field] || '')
+      : (preset[field] || preset[`${field}_en`] || '');
+  }
 
   // 4. Navegación por secciones del índice lateral
   const tabButtons = document.querySelectorAll('.nav-index-btn');
@@ -170,7 +464,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnPausePhysics && renderer) {
     btnPausePhysics.addEventListener('click', () => {
       renderer.isRunning = !renderer.isRunning;
-      btnPausePhysics.textContent = renderer.isRunning ? 'Pausar simulación' : 'Reanudar simulación';
+      btnPausePhysics.textContent = renderer.isRunning ? tr('btn_pause') : tr('btn_resume');
     });
   }
 
@@ -178,18 +472,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnClearHighlight && renderer) {
     btnClearHighlight.addEventListener('click', () => {
       renderer.clearHighlight();
+      state.lastPathResult = null;
       const pathOut = document.getElementById('path-finder-output');
       if (pathOut) pathOut.innerHTML = '';
     });
   }
 
   // 5b. Buscador de caminos causales entre ecuaciones (usa engine.findDerivationPath)
-  function initDerivationPathFinder() {
+  function populatePathFinderSelects() {
     const srcSel = document.getElementById('path-source-eq');
     const tgtSel = document.getElementById('path-target-eq');
-    const btnFind = document.getElementById('btn-find-path');
-    const output = document.getElementById('path-finder-output');
-    if (!srcSel || !tgtSel || !btnFind || !output) return;
+    if (!srcSel || !tgtSel) return;
+
+    const prevSrc = srcSel.value || (data.equations['newton.second_law'] ? 'newton.second_law' : '');
+    const prevTgt = tgtSel.value || (data.equations['orbital.kepler_third'] ? 'orbital.kepler_third' : '');
 
     const eqList = Object.values(data.equations).sort((a, b) => {
       const aCore = !/^(em_eq_|thermo_eq_|relativity_eq_)/.test(a.id);
@@ -199,35 +495,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const optsHtml = eqList.map(eq =>
-      `<option value="${escapeHtml(eq.id)}">${escapeHtml(eq.id)} — ${escapeHtml(eq.name.es || eq.name.en)}</option>`
+      `<option value="${escapeHtml(eq.id)}">${escapeHtml(eq.id)} — ${escapeHtml(locName(eq.name, eq.id))}</option>`
     ).join('');
 
     srcSel.innerHTML = optsHtml;
     tgtSel.innerHTML = optsHtml;
-    if (data.equations['newton.second_law']) srcSel.value = 'newton.second_law';
-    if (data.equations['orbital.kepler_third']) tgtSel.value = 'orbital.kepler_third';
+    if (prevSrc && data.equations[prevSrc]) srcSel.value = prevSrc;
+    if (prevTgt && data.equations[prevTgt]) tgtSel.value = prevTgt;
+  }
+
+  function renderPathFinderOutput() {
+    const output = document.getElementById('path-finder-output');
+    if (!output || !state.lastPathResult) return;
+    const { src, tgt, path } = state.lastPathResult;
+
+    if (path.length === 0) {
+      output.innerHTML = `<p class="status-note status-err">${escapeHtml(tr('no_path_prefix'))} <code>${escapeHtml(src)}</code> ${escapeHtml(tr('no_path_mid'))} <code>${escapeHtml(tgt)}</code>.</p>`;
+      return;
+    }
+
+    const items = path.map(id => {
+      const eq = data.equations[id];
+      return `<li><code>${escapeHtml(id)}</code> — ${escapeHtml(locName(eq.name, id))} <span class="inline-formula">(${MF.render(eq.latex || eq.expression)})</span></li>`;
+    }).join('');
+
+    const nodeWord = path.length === 1 ? tr('node_singular') : tr('node_plural');
+    output.innerHTML = `
+      <div class="path-result-box">
+        <strong>${escapeHtml(tr('path_found'))} (${path.length} ${escapeHtml(nodeWord)}):</strong>
+        <ol class="path-steps-list">${items}</ol>
+      </div>
+    `;
+  }
+
+  function initDerivationPathFinder() {
+    const srcSel = document.getElementById('path-source-eq');
+    const tgtSel = document.getElementById('path-target-eq');
+    const btnFind = document.getElementById('btn-find-path');
+    if (!srcSel || !tgtSel || !btnFind) return;
+
+    populatePathFinderSelects();
 
     btnFind.addEventListener('click', () => {
       const src = srcSel.value;
       const tgt = tgtSel.value;
       const path = engine.findDerivationPath(src, tgt);
+      state.lastPathResult = { src, tgt, path };
+      renderPathFinderOutput();
 
-      if (path.length === 0) {
-        output.innerHTML = `<p class="status-note status-err">No existe un camino dirigido de derivación desde <code>${escapeHtml(src)}</code> hasta <code>${escapeHtml(tgt)}</code>.</p>`;
-        return;
-      }
-
-      const items = path.map(id => {
-        const eq = data.equations[id];
-        return `<li><code>${escapeHtml(id)}</code> — ${escapeHtml(eq.name.es || eq.name.en)} <span class="inline-formula">(${MF.render(eq.latex || eq.expression)})</span></li>`;
-      }).join('');
-
-      output.innerHTML = `
-        <div class="path-result-box">
-          <strong>Camino encontrado (${path.length} ${path.length === 1 ? 'nodo' : 'nodos'}):</strong>
-          <ol class="path-steps-list">${items}</ol>
-        </div>
-      `;
+      if (path.length === 0) return;
 
       if (renderer) {
         // Asegurar que el filtro de dominio muestre todos los nodos del camino
@@ -275,17 +591,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (node.type === 'equation') {
       const eq = node.data;
-      const domainLabel = DOMAIN_SHORT[node.domain] || node.domain;
+      const domainLabel = domainShort(node.domain);
 
       const varRows = Object.entries(eq.variables || {}).map(([sym, b]) => {
         const q = data.quantities[b.quantity] || data.constants[b.quantity];
         const isConst = Boolean(data.constants[b.quantity]);
-        const qName = q ? (q.name.es || q.name.en) : b.quantity;
+        const qName = q ? locName(q.name, b.quantity) : b.quantity;
         const unit = q ? (q.default_unit || q.unit || '—') : '—';
         return `
           <tr>
             <td class="nowrap">${MF.symbol(sym)}</td>
-            <td>${escapeHtml(qName)}${isConst ? ' <span class="muted">(cte.)</span>' : ''}</td>
+            <td>${escapeHtml(qName)}${isConst ? ` <span class="muted">${escapeHtml(tr('const_abbr'))}</span>` : ''}</td>
             <td class="mono nowrap">${escapeHtml(unit)}</td>
           </tr>
         `;
@@ -293,11 +609,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const assumptionsHtml = (eq.assumptions && eq.assumptions.length > 0)
         ? `
-          <h4 class="inspector-subheading">Hipótesis de validez</h4>
+          <h4 class="inspector-subheading">${escapeHtml(tr('assumptions_heading'))}</h4>
           <ul class="inspector-list">
             ${eq.assumptions.map(aId => {
               const a = data.assumptions[aId];
-              return `<li><strong>${escapeHtml(a ? a.name.es : aId)}</strong>${a && a.description ? `: ${escapeHtml(a.description)}` : ''}</li>`;
+              const aDesc = a ? locDesc(a) : '';
+              return `<li><strong>${escapeHtml(a ? locName(a.name, aId) : aId)}</strong>${aDesc ? `: ${escapeHtml(aDesc)}` : ''}</li>`;
             }).join('')}
           </ul>
         `
@@ -305,11 +622,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const derivesHtml = (eq.derives_from && eq.derives_from.length > 0)
         ? `
-          <h4 class="inspector-subheading">Deriva de</h4>
+          <h4 class="inspector-subheading">${escapeHtml(tr('derives_from'))}</h4>
           <div class="inspector-links">
             ${eq.derives_from.map(pId => {
               const parentEq = data.equations[pId];
-              return `<button type="button" class="btn-link-row btn-goto-eq" data-eq="${escapeHtml(pId)}"><code>${escapeHtml(pId)}</code> — ${escapeHtml(parentEq ? parentEq.name.es : pId)}</button>`;
+              return `<button type="button" class="btn-link-row btn-goto-eq" data-eq="${escapeHtml(pId)}"><code>${escapeHtml(pId)}</code> — ${escapeHtml(parentEq ? locName(parentEq.name, pId) : pId)}</button>`;
             }).join('')}
           </div>
         `
@@ -317,13 +634,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       html = `
         <div class="inspector-meta">${escapeHtml(domainLabel)} · <code>${escapeHtml(eq.id)}</code></div>
-        <h3 class="inspector-title">${escapeHtml(node.label)}</h3>
+        <h3 class="inspector-title">${escapeHtml(locName(eq.name, eq.id))}</h3>
         <div class="inspector-formula">${MF.render(eq.latex || eq.expression, true)}</div>
-        <p class="inspector-desc">${escapeHtml(eq.description || 'Ecuación física registrada en el corpus.')}</p>
+        <p class="inspector-desc">${escapeHtml(locDesc(eq) || tr('default_eq_desc'))}</p>
 
-        <h4 class="inspector-subheading">Variables y constantes</h4>
+        <h4 class="inspector-subheading">${escapeHtml(tr('vars_and_consts'))}</h4>
         <table class="mini-table">
-          <thead><tr><th>Símb.</th><th>Magnitud</th><th>SI</th></tr></thead>
+          <thead><tr><th>${escapeHtml(tr('col_sym_short'))}</th><th>${escapeHtml(tr('th_quantity'))}</th><th>SI</th></tr></thead>
           <tbody>${varRows}</tbody>
         </table>
 
@@ -331,7 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ${derivesHtml}
 
         <div class="inspector-actions">
-          <button type="button" class="btn-solid" id="btn-inspect-solve" data-eq="${escapeHtml(eq.id)}">Abrir en resolvedor</button>
+          <button type="button" class="btn-solid" id="btn-inspect-solve" data-eq="${escapeHtml(eq.id)}">${escapeHtml(tr('open_in_solver'))}</button>
         </div>
       `;
     } else if (node.type === 'quantity') {
@@ -341,32 +658,32 @@ document.addEventListener('DOMContentLoaded', () => {
       );
 
       html = `
-        <div class="inspector-meta">Magnitud física · <code>${escapeHtml(q.id)}</code></div>
-        <h3 class="inspector-title">${escapeHtml(q.name.es || q.name.en)}</h3>
+        <div class="inspector-meta">${escapeHtml(tr('meta_quantity'))} · <code>${escapeHtml(q.id)}</code></div>
+        <h3 class="inspector-title">${escapeHtml(locName(q.name, q.id))}</h3>
         <dl class="meta-dl">
-          <dt>Símbolo</dt><dd>${MF.symbol(q.default_symbol)}</dd>
-          <dt>Unidad SI</dt><dd class="mono">${escapeHtml(q.default_unit || 'Adimensional')}</dd>
-          <dt>Dimensión</dt><dd class="mono">${escapeHtml(q.dimension || '—')}</dd>
-          <dt>Naturaleza</dt><dd>${q.is_vector ? 'Vectorial' : 'Escalar'}</dd>
+          <dt>${escapeHtml(tr('th_symbol'))}</dt><dd>${MF.symbol(q.default_symbol)}</dd>
+          <dt>${escapeHtml(tr('th_si_unit'))}</dt><dd class="mono">${escapeHtml(q.default_unit || tr('dimensionless'))}</dd>
+          <dt>${escapeHtml(tr('th_dimension'))}</dt><dd class="mono">${escapeHtml(q.dimension || '—')}</dd>
+          <dt>${escapeHtml(tr('nature_label'))}</dt><dd>${escapeHtml(q.is_vector ? tr('type_vector') : tr('type_scalar'))}</dd>
         </dl>
-        <h4 class="inspector-subheading">Ecuaciones donde interviene (${relatedEqs.length})</h4>
+        <h4 class="inspector-subheading">${escapeHtml(tr('related_eqs_qty'))} (${relatedEqs.length})</h4>
         <div class="inspector-links">
           ${relatedEqs.slice(0, 20).map(eq =>
-            `<button type="button" class="btn-link-row btn-goto-eq" data-eq="${escapeHtml(eq.id)}"><code>${escapeHtml(eq.id)}</code> — ${escapeHtml(eq.name.es)}</button>`
+            `<button type="button" class="btn-link-row btn-goto-eq" data-eq="${escapeHtml(eq.id)}"><code>${escapeHtml(eq.id)}</code> — ${escapeHtml(locName(eq.name, eq.id))}</button>`
           ).join('')}
-          ${relatedEqs.length > 20 ? `<p class="muted">Y ${relatedEqs.length - 20} ecuaciones más en el catálogo.</p>` : ''}
+          ${relatedEqs.length > 20 ? `<p class="muted">${escapeHtml(tr('more_in_catalog').replace('{n}', String(relatedEqs.length - 20)))}</p>` : ''}
         </div>
       `;
     } else if (node.type === 'constant') {
       const c = node.data;
       html = `
-        <div class="inspector-meta">Constante universal · <code>${escapeHtml(c.id)}</code></div>
-        <h3 class="inspector-title">${escapeHtml(c.name.es || c.name.en)}</h3>
+        <div class="inspector-meta">${escapeHtml(tr('meta_constant'))} · <code>${escapeHtml(c.id)}</code></div>
+        <h3 class="inspector-title">${escapeHtml(locName(c.name, c.id))}</h3>
         <dl class="meta-dl">
-          <dt>Símbolo</dt><dd>${MF.symbol(c.symbol)}</dd>
-          <dt>Valor</dt><dd class="mono">${escapeHtml(String(c.value))}</dd>
-          <dt>Unidad SI</dt><dd class="mono">${escapeHtml(c.unit || '—')}</dd>
-          <dt>Referencia</dt><dd>${escapeHtml(c.source || 'CODATA')}</dd>
+          <dt>${escapeHtml(tr('th_symbol'))}</dt><dd>${MF.symbol(c.symbol)}</dd>
+          <dt>${escapeHtml(tr('th_value'))}</dt><dd class="mono">${escapeHtml(String(c.value))}</dd>
+          <dt>${escapeHtml(tr('th_si_unit'))}</dt><dd class="mono">${escapeHtml(c.unit || '—')}</dd>
+          <dt>${escapeHtml(tr('th_reference'))}</dt><dd>${escapeHtml(c.source || 'CODATA')}</dd>
         </dl>
       `;
     } else {
@@ -375,13 +692,13 @@ document.addEventListener('DOMContentLoaded', () => {
         (eq.assumptions || []).includes(a.id)
       );
       html = `
-        <div class="inspector-meta">Hipótesis de validez · <code>${escapeHtml(a.id)}</code></div>
-        <h3 class="inspector-title">${escapeHtml(a.name.es || a.name.en)}</h3>
-        <p class="inspector-desc">${escapeHtml(a.description || '')}</p>
-        <h4 class="inspector-subheading">Ecuaciones sujetas a esta hipótesis (${relatedEqs.length})</h4>
+        <div class="inspector-meta">${escapeHtml(tr('meta_assumption'))} · <code>${escapeHtml(a.id)}</code></div>
+        <h3 class="inspector-title">${escapeHtml(locName(a.name, a.id))}</h3>
+        <p class="inspector-desc">${escapeHtml(locDesc(a))}</p>
+        <h4 class="inspector-subheading">${escapeHtml(tr('related_eqs_assump'))} (${relatedEqs.length})</h4>
         <div class="inspector-links">
           ${relatedEqs.slice(0, 15).map(eq =>
-            `<button type="button" class="btn-link-row btn-goto-eq" data-eq="${escapeHtml(eq.id)}"><code>${escapeHtml(eq.id)}</code> — ${escapeHtml(eq.name.es)}</button>`
+            `<button type="button" class="btn-link-row btn-goto-eq" data-eq="${escapeHtml(eq.id)}"><code>${escapeHtml(eq.id)}</code> — ${escapeHtml(locName(eq.name, eq.id))}</button>`
           ).join('')}
         </div>
       `;
@@ -455,9 +772,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!presetContainer) return;
 
     presetContainer.innerHTML = data.presets.map(p => `
-      <button type="button" class="preset-btn" data-preset="${escapeHtml(p.id)}">
-        <span class="preset-title">${escapeHtml(p.title)}</span>
-        <span class="preset-sub">${escapeHtml(DOMAIN_SHORT[p.domain] || p.domain)}</span>
+      <button type="button" class="preset-btn${state.activePreset && state.activePreset.id === p.id ? ' active' : ''}" data-preset="${escapeHtml(p.id)}">
+        <span class="preset-title">${escapeHtml(locPreset(p, 'title'))}</span>
+        <span class="preset-sub">${escapeHtml(domainShort(p.domain))}</span>
       </button>
     `).join('');
 
@@ -532,7 +849,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <label class="known-check-item">
           <input type="checkbox" value="${escapeHtml(qId)}" ${isChecked ? 'checked' : ''}>
           <span class="known-sym">${MF.symbol(q.default_symbol)}</span>
-          <span class="known-name">${escapeHtml(q.name.es)}</span>
+          <span class="known-name">${escapeHtml(locName(q.name, qId))}</span>
         </label>
       `;
     }).join('');
@@ -556,14 +873,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sel.innerHTML = Object.entries(data.quantities).map(([qId, q]) => `
       <option value="${escapeHtml(qId)}" ${qId === state.targetQuantity ? 'selected' : ''}>
-        ${escapeHtml(q.default_symbol)} — ${escapeHtml(q.name.es)} [${escapeHtml(q.default_unit || 'adim.')}]
+        ${escapeHtml(q.default_symbol)} — ${escapeHtml(locName(q.name, qId))} [${escapeHtml(q.default_unit || tr('dimless_short'))}]
       </option>
     `).join('');
 
-    sel.addEventListener('change', (e) => {
-      state.targetQuantity = e.target.value;
-      updateCustomDerivation();
-    });
+    if (!sel.dataset.boundChange) {
+      sel.dataset.boundChange = '1';
+      sel.addEventListener('change', (e) => {
+        state.targetQuantity = e.target.value;
+        updateCustomDerivation();
+      });
+    }
   }
 
   function updateCustomDerivation() {
@@ -571,7 +891,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!resultBox) return;
 
     if (state.knownQuantities.includes(state.targetQuantity)) {
-      resultBox.innerHTML = `<p class="status-note">La magnitud objetivo ya figura entre las magnitudes conocidas.</p>`;
+      resultBox.innerHTML = `<p class="status-note">${escapeHtml(tr('target_already_known'))}</p>`;
       return;
     }
 
@@ -579,12 +899,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!solution.solved) {
       const qTarget = data.quantities[state.targetQuantity];
-      const targetName = qTarget ? qTarget.name.es : state.targetQuantity;
-      resultBox.innerHTML = `
-        <p class="status-note status-err">
-          Sin cadena cerrada hacia <strong>${escapeHtml(targetName)}</strong> con las magnitudes marcadas. Agregá más datos conocidos o cambiá el objetivo.
-        </p>
-      `;
+      const targetName = qTarget ? locName(qTarget.name, state.targetQuantity) : state.targetQuantity;
+      const msgHtml = escapeHtml(tr('no_closed_chain')).replace('{target}', `<strong>${escapeHtml(targetName)}</strong>`);
+      resultBox.innerHTML = `<p class="status-note status-err">${msgHtml}</p>`;
       return;
     }
 
@@ -596,17 +913,18 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="derivation-step-math">${MF.render(step.latex)}</div>
         <div class="derivation-step-meta">
-          Despeja ${MF.symbol(step.targetSymbol)} (<code>${escapeHtml(step.targetQuantity)}</code>) desde:
+          ${escapeHtml(tr('solves_for'))} ${MF.symbol(step.targetSymbol)} (<code>${escapeHtml(step.targetQuantity)}</code>) ${escapeHtml(tr('from_vars'))}
           ${step.knownsUsed.map(k => `<code>${escapeHtml(k.symbol)}</code>`).join(', ')}.
         </div>
       </li>
     `).join('');
 
+    const stepWord = solution.steps.length === 1 ? tr('step_singular') : tr('step_plural');
     resultBox.innerHTML = `
       <div class="derivation-result">
-        <p class="status-note"><strong>Resuelto en ${solution.steps.length} ${solution.steps.length === 1 ? 'paso' : 'pasos'}:</strong></p>
+        <p class="status-note"><strong>${escapeHtml(tr('solved_in'))} ${solution.steps.length} ${escapeHtml(stepWord)}:</strong></p>
         <ol class="derivation-steps-list">${stepsHtml}</ol>
-        <button type="button" class="btn-outline" id="btn-highlight-custom-path">Resaltar camino en el grafo</button>
+        <button type="button" class="btn-outline" id="btn-highlight-custom-path">${escapeHtml(tr('highlight_path_btn'))}</button>
       </div>
     `;
 
@@ -634,7 +952,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const preset = state.activePreset;
     return `
       <div class="result-readout">
-        <div class="result-label">Valor evaluado (${MF.symbol(result.targetVariable)})</div>
+        <div class="result-label">${escapeHtml(tr('evaluated_value'))} (${MF.symbol(result.targetVariable)})</div>
         <div class="result-number">
           ${result.evalError
             ? `<span class="eval-error">${escapeHtml(result.evalError)}</span>`
@@ -642,7 +960,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </div>
 
-      <h4 class="sub-heading">Desarrollo y sustitución</h4>
+      <h4 class="sub-heading">${escapeHtml(tr('steps_heading'))}</h4>
       <ol class="calc-steps">
         ${result.steps.map(st => `
           <li>
@@ -654,7 +972,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       ${preset ? `
         <div class="scenario-note">
-          <strong>Nota del escenario:</strong> ${escapeHtml(preset.explanation)}
+          <strong>${escapeHtml(tr('scenario_note'))}</strong> ${escapeHtml(locPreset(preset, 'explanation'))}
         </div>
       ` : ''}
     `;
@@ -692,14 +1010,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const constVars = Object.entries(vars).filter(([, b]) => Boolean(data.constants[b.quantity]));
 
     const inputsRowsHtml = inputVars.map(([sym, b]) => {
-      const q = data.quantities[b.quantity] || { name: { es: sym }, default_unit: '' };
+      const q = data.quantities[b.quantity] || { name: { es: sym, en: sym }, default_unit: '' };
+      const qLabel = locName(q.name, sym);
       const currentVal = state.solverInputs[sym] !== undefined ? state.solverInputs[sym] : 10;
       return `
         <tr>
           <td class="nowrap">${MF.symbol(sym)}</td>
-          <td>${escapeHtml(q.name.es || q.name.en)}</td>
+          <td>${escapeHtml(qLabel)}</td>
           <td class="input-cell">
-            <input type="number" step="any" class="num-input" data-var="${escapeHtml(sym)}" value="${escapeHtml(String(currentVal))}" aria-label="${escapeHtml(q.name.es || sym)}">
+            <input type="number" step="any" class="num-input" data-var="${escapeHtml(sym)}" value="${escapeHtml(String(currentVal))}" aria-label="${escapeHtml(qLabel)}">
           </td>
           <td class="mono nowrap">${escapeHtml(q.default_unit || '—')}</td>
         </tr>
@@ -708,16 +1027,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const constRowsHtml = constVars.length > 0
       ? `
-        <h4 class="sub-heading">Constantes universales empleadas</h4>
+        <h4 class="sub-heading">${escapeHtml(tr('constants_used'))}</h4>
         <table class="mini-table">
-          <thead><tr><th>Símb.</th><th>Constante</th><th>Valor (CODATA)</th><th>SI</th></tr></thead>
+          <thead><tr><th>${escapeHtml(tr('col_sym_short'))}</th><th>${escapeHtml(tr('th_constant'))}</th><th>${escapeHtml(tr('val_codata'))}</th><th>SI</th></tr></thead>
           <tbody>
             ${constVars.map(([sym, b]) => {
               const c = data.constants[b.quantity];
               return `
                 <tr>
                   <td class="nowrap">${MF.symbol(sym)}</td>
-                  <td>${escapeHtml(c.name.es || c.name.en)}</td>
+                  <td>${escapeHtml(locName(c.name, b.quantity))}</td>
                   <td class="mono nowrap">${escapeHtml(String(c.value))}</td>
                   <td class="mono nowrap">${escapeHtml(c.unit || '—')}</td>
                 </tr>
@@ -729,9 +1048,9 @@ document.addEventListener('DOMContentLoaded', () => {
       : '';
 
     const assumptionsLine = (eq.assumptions && eq.assumptions.length > 0)
-      ? `<p class="assumptions-line"><strong>Hipótesis activas:</strong> ${eq.assumptions.map(aId => {
+      ? `<p class="assumptions-line"><strong>${escapeHtml(tr('active_assumptions'))}</strong> ${eq.assumptions.map(aId => {
           const a = data.assumptions[aId];
-          return escapeHtml(a ? a.name.es : aId);
+          return escapeHtml(a ? locName(a.name, aId) : aId);
         }).join('; ')}.</p>`
       : '';
 
@@ -739,15 +1058,15 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="workbench-panel">
         <div class="workbench-head">
           <div>
-            <div class="workbench-meta">${escapeHtml(DOMAIN_SHORT[eq.domain] || eq.domain)} · <code>${escapeHtml(eq.id)}</code></div>
-            <h2 class="workbench-title">${escapeHtml(eq.name.es || eq.name.en)}</h2>
+            <div class="workbench-meta">${escapeHtml(domainShort(eq.domain))} · <code>${escapeHtml(eq.id)}</code></div>
+            <h2 class="workbench-title">${escapeHtml(locName(eq.name, eq.id))}</h2>
           </div>
           <div class="target-control">
-            <label for="select-target-var">Despejar:</label>
+            <label for="select-target-var">${escapeHtml(tr('solve_for_label'))}</label>
             <select id="select-target-var">
               ${solvableVars.map(([sym, b]) => {
                 const q = data.quantities[b.quantity];
-                const label = q ? q.name.es : b.quantity;
+                const label = q ? locName(q.name, b.quantity) : b.quantity;
                 return `<option value="${escapeHtml(sym)}" ${sym === state.activeTargetVar ? 'selected' : ''}>${escapeHtml(sym)} — ${escapeHtml(label)}</option>`;
               }).join('')}
             </select>
@@ -756,12 +1075,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="formula-pair">
           <div class="formula-cell">
-            <div class="formula-caption">Ecuación del corpus</div>
+            <div class="formula-caption">${escapeHtml(tr('corpus_equation'))}</div>
             <div class="formula-body">${MF.render(eq.latex || eq.expression, true)}</div>
           </div>
           <div class="formula-sep" aria-hidden="true">→</div>
           <div class="formula-cell">
-            <div class="formula-caption">Despejada para ${MF.symbol(state.activeTargetVar)}</div>
+            <div class="formula-caption">${escapeHtml(tr('solved_for_caption'))} ${MF.symbol(state.activeTargetVar)}</div>
             <div class="formula-body">${MF.render(result.symbolicLatex, true)}</div>
           </div>
         </div>
@@ -770,16 +1089,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="workbench-columns">
           <div class="workbench-col">
-            <h3 class="col-heading">Entradas (SI)</h3>
+            <h3 class="col-heading">${escapeHtml(tr('inputs_si'))}</h3>
             <table class="inputs-table">
               <thead>
-                <tr><th>Símb.</th><th>Magnitud</th><th>Valor</th><th>SI</th></tr>
+                <tr><th>${escapeHtml(tr('col_sym_short'))}</th><th>${escapeHtml(tr('th_quantity'))}</th><th>${escapeHtml(tr('th_value'))}</th><th>SI</th></tr>
               </thead>
               <tbody>${inputsRowsHtml}</tbody>
             </table>
             ${constRowsHtml}
             <div class="workbench-actions">
-              <button type="button" class="btn-outline" id="btn-highlight-in-graph">Ubicar ecuación en el grafo</button>
+              <button type="button" class="btn-outline" id="btn-highlight-in-graph">${escapeHtml(tr('locate_in_graph'))}</button>
             </div>
           </div>
 
@@ -887,7 +1206,10 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateCatalogCount(shown, total, label) {
     const el = document.getElementById('catalog-count');
     if (!el || shown === undefined) return;
-    el.textContent = `Mostrando ${shown} de ${total} ${label}`;
+    el.textContent = tr('showing_count')
+      .replace('{shown}', String(shown))
+      .replace('{total}', String(total))
+      .replace('{label}', label);
   }
 
   function renderCatalogEquations() {
@@ -917,26 +1239,29 @@ document.addEventListener('DOMContentLoaded', () => {
       return a.id.localeCompare(b.id);
     });
 
-    tbody.innerHTML = filtered.map(eq => `
+    tbody.innerHTML = filtered.map(eq => {
+      const desc = locDesc(eq);
+      return `
       <tr>
         <td class="mono nowrap">${escapeHtml(eq.id)}</td>
-        <td class="nowrap">${escapeHtml(DOMAIN_SHORT[eq.domain] || eq.domain)}</td>
+        <td class="nowrap">${escapeHtml(domainShort(eq.domain))}</td>
         <td>
-          <strong>${escapeHtml(eq.name.es || eq.name.en)}</strong>
-          ${eq.description ? `<div class="cell-sub">${escapeHtml(eq.description)}</div>` : ''}
+          <strong>${escapeHtml(locName(eq.name, eq.id))}</strong>
+          ${desc ? `<div class="cell-sub">${escapeHtml(desc)}</div>` : ''}
         </td>
         <td class="formula-col">${MF.render(eq.latex || eq.expression)}</td>
         <td class="actions-col nowrap">
           <div class="actions-row">
-            <button type="button" class="btn-inline btn-solve" data-eq="${escapeHtml(eq.id)}">Resolver</button>
-            <button type="button" class="btn-inline btn-graph" data-eq="${escapeHtml(eq.id)}">Grafo</button>
+            <button type="button" class="btn-inline btn-solve" data-eq="${escapeHtml(eq.id)}">${escapeHtml(tr('btn_solve'))}</button>
+            <button type="button" class="btn-inline btn-graph" data-eq="${escapeHtml(eq.id)}">${escapeHtml(tr('btn_graph'))}</button>
           </div>
         </td>
       </tr>
-    `).join('');
+    `;
+    }).join('');
 
     if (state.catalogSection === 'equations') {
-      updateCatalogCount(filtered.length, allEqs.length, 'ecuaciones');
+      updateCatalogCount(filtered.length, allEqs.length, tr('lbl_equations'));
     }
 
     tbody.querySelectorAll('.btn-solve').forEach(btn => {
@@ -969,6 +1294,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return (
         id.toLowerCase().includes(q) ||
         (item.name.es || '').toLowerCase().includes(q) ||
+        (item.name.en || '').toLowerCase().includes(q) ||
         (item.default_symbol || '').toLowerCase().includes(q) ||
         (item.default_unit || '').toLowerCase().includes(q)
       );
@@ -977,16 +1303,16 @@ document.addEventListener('DOMContentLoaded', () => {
     tbody.innerHTML = filtered.map(([id, item]) => `
       <tr>
         <td class="mono nowrap">${escapeHtml(id)}</td>
-        <td><strong>${escapeHtml(item.name.es || item.name.en)}</strong></td>
+        <td><strong>${escapeHtml(locName(item.name, id))}</strong></td>
         <td class="nowrap">${MF.symbol(item.default_symbol)}</td>
         <td class="mono nowrap">${escapeHtml(item.dimension || '—')}</td>
         <td class="mono nowrap">${escapeHtml(item.default_unit || '1')}</td>
-        <td class="nowrap">${item.is_vector ? 'Vectorial' : 'Escalar'}</td>
+        <td class="nowrap">${escapeHtml(item.is_vector ? tr('type_vector') : tr('type_scalar'))}</td>
       </tr>
     `).join('');
 
     if (state.catalogSection === 'quantities') {
-      updateCatalogCount(filtered.length, all.length, 'magnitudes');
+      updateCatalogCount(filtered.length, all.length, tr('lbl_quantities'));
     }
   }
 
@@ -1001,6 +1327,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return (
         id.toLowerCase().includes(q) ||
         (c.name.es || '').toLowerCase().includes(q) ||
+        (c.name.en || '').toLowerCase().includes(q) ||
         (c.symbol || '').toLowerCase().includes(q)
       );
     });
@@ -1008,7 +1335,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tbody.innerHTML = filtered.map(([id, c]) => `
       <tr>
         <td class="mono nowrap">${escapeHtml(id)}</td>
-        <td><strong>${escapeHtml(c.name.es || c.name.en)}</strong></td>
+        <td><strong>${escapeHtml(locName(c.name, id))}</strong></td>
         <td class="nowrap">${MF.symbol(c.symbol)}</td>
         <td class="mono nowrap">${escapeHtml(String(c.value))}</td>
         <td class="mono nowrap">${escapeHtml(c.unit || '—')}</td>
@@ -1017,7 +1344,7 @@ document.addEventListener('DOMContentLoaded', () => {
     `).join('');
 
     if (state.catalogSection === 'constants') {
-      updateCatalogCount(filtered.length, all.length, 'constantes');
+      updateCatalogCount(filtered.length, all.length, tr('lbl_constants'));
     }
   }
 
@@ -1032,7 +1359,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return (
         id.toLowerCase().includes(q) ||
         (a.name.es || '').toLowerCase().includes(q) ||
-        (a.description || '').toLowerCase().includes(q)
+        (a.name.en || '').toLowerCase().includes(q) ||
+        (a.description || '').toLowerCase().includes(q) ||
+        (a.description_en || '').toLowerCase().includes(q)
       );
     });
 
@@ -1041,20 +1370,91 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
         <tr>
           <td class="mono nowrap">${escapeHtml(id)}</td>
-          <td class="nowrap"><strong>${escapeHtml(a.name.es || a.name.en)}</strong></td>
-          <td>${escapeHtml(a.description || '—')}</td>
+          <td class="nowrap"><strong>${escapeHtml(locName(a.name, id))}</strong></td>
+          <td>${escapeHtml(locDesc(a) || '—')}</td>
           <td class="mono nowrap num-col">${count}</td>
         </tr>
       `;
     }).join('');
 
     if (state.catalogSection === 'assumptions') {
-      updateCatalogCount(filtered.length, all.length, 'hipótesis');
+      updateCatalogCount(filtered.length, all.length, tr('lbl_assumptions'));
     }
   }
+
+  // 9. Conmutador de idioma ES / EN (100% offline, español por defecto)
+  function applyLanguage(lang, persist = true) {
+    const valid = lang === 'en' ? 'en' : 'es';
+    state.lang = valid;
+    document.documentElement.lang = valid;
+    document.title = tr('page_title');
+
+    if (persist) {
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, valid);
+      } catch (_) {}
+    }
+
+    langButtons.forEach(btn => {
+      const active = btn.getAttribute('data-lang-choice') === valid;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (key) el.textContent = tr(key);
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      if (key) el.setAttribute('placeholder', tr(key));
+    });
+
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key) el.setAttribute('aria-label', tr(key));
+    });
+
+    document.querySelectorAll('[data-lang-block]').forEach(el => {
+      el.hidden = el.getAttribute('data-lang-block') !== valid;
+    });
+
+    if (btnPausePhysics && renderer) {
+      btnPausePhysics.textContent = renderer.isRunning ? tr('btn_pause') : tr('btn_resume');
+    }
+
+    engine.setLanguage(valid);
+    solver.setLanguage(valid);
+    if (renderer) renderer.setLanguage(valid);
+
+    populatePathFinderSelects();
+    renderPathFinderOutput();
+    if (state.selectedNode) {
+      renderNodeInspector(state.selectedNode);
+    }
+
+    renderPresetButtons();
+    renderCustomKnownsList();
+    renderCustomTargetsSelect();
+    updateCustomDerivation();
+    renderSolverWorkbench();
+
+    renderCatalogEquations();
+    renderCatalogQuantities();
+    renderCatalogConstants();
+    renderCatalogAssumptions();
+  }
+
+  langButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.getAttribute('data-lang-choice'), true);
+    });
+  });
 
   // Inicializar subsistemas
   initDerivationPathFinder();
   initSolver();
   initCatalog();
+  applyLanguage(state.lang, false);
 });

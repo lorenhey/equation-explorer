@@ -1,7 +1,7 @@
 /**
- * EQUATION EXPLORER - Renderizador de Grafo Interactivo en Canvas 2D
- * Visualización geométrica sobria adaptable a tema Claro (#ffffff) y Oscuro (#000000).
- * Dedicado al dominio público (CC0 1.0 Universal).
+ * EQUATION EXPLORER - Renderizador de Grafo Interactivo en Canvas 2D / 2D Canvas Interactive Graph Renderer
+ * Visualización geométrica sobria adaptable a tema Claro (#ffffff) y Oscuro (#000000) / Clean light & dark graph view.
+ * Dedicado al dominio público / Dedicated to the public domain (CC0 1.0 Universal).
  */
 
 class PhysicsGraphRenderer {
@@ -13,6 +13,7 @@ class PhysicsGraphRenderer {
       onNodeSelect: null,
       onNodeHover: null
     }, options);
+    this.lang = (graphEngine && graphEngine.lang) || 'es';
 
     // Cámara
     this.panX = 0;
@@ -84,6 +85,17 @@ class PhysicsGraphRenderer {
 
   refreshTheme() {
     this.palette = this.readThemePalette();
+    this.render();
+  }
+
+  setLanguage(lang) {
+    this.lang = lang === 'en' ? 'en' : 'es';
+    for (const simNode of this.simNodes) {
+      const engineNode = this.engine.nodes.get(simNode.id);
+      if (engineNode) {
+        simNode.label = engineNode.label;
+      }
+    }
     this.render();
   }
 
@@ -714,21 +726,28 @@ class PhysicsGraphRenderer {
 
     ctx.fillStyle = p.textMuted;
     ctx.font = `11px ${p.fontMono}`;
+    const isEn = this.lang === 'en';
+    const domainLabels = isEn
+      ? { Mechanics: 'Mechanics', Thermodynamics: 'Thermodynamics', Electromagnetism: 'Electromagnetism', Relativity: 'Relativity' }
+      : { Mechanics: 'Mecánica', Thermodynamics: 'Termodinámica', Electromagnetism: 'Electromagnetismo', Relativity: 'Relatividad' };
+
     let infoText = '';
     if (this.hoveredNode.type === 'equation') {
-      infoText = `${this.hoveredNode.rawId} · ${this.hoveredNode.domain}`;
+      infoText = `${this.hoveredNode.rawId} · ${domainLabels[this.hoveredNode.domain] || this.hoveredNode.domain}`;
     } else if (this.hoveredNode.type === 'quantity') {
-      infoText = `Símbolo: ${this.formatNodeSymbol(this.hoveredNode.symbol)} · SI: ${this.hoveredNode.data.default_unit || 'adim.'}`;
+      const symLbl = isEn ? 'Symbol' : 'Símbolo';
+      const dimless = isEn ? 'dimless' : 'adim.';
+      infoText = `${symLbl}: ${this.formatNodeSymbol(this.hoveredNode.symbol)} · SI: ${this.hoveredNode.data.default_unit || dimless}`;
     } else if (this.hoveredNode.type === 'constant') {
       infoText = `${this.hoveredNode.data.value} ${this.hoveredNode.data.unit}`;
     } else {
-      infoText = 'Hipótesis de validez';
+      infoText = isEn ? 'Validity assumption' : 'Hipótesis de validez';
     }
     const shortInfo = infoText.length > 36 ? infoText.slice(0, 34) + '…' : infoText;
     ctx.fillText(shortInfo, tx + pad, ty + 29);
 
     ctx.font = `11px ${p.fontSerif}`;
-    ctx.fillText('Clic para inspeccionar', tx + pad, ty + 46);
+    ctx.fillText(isEn ? 'Click to inspect' : 'Clic para inspeccionar', tx + pad, ty + 46);
 
     ctx.restore();
   }

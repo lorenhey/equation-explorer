@@ -1,15 +1,39 @@
 /**
- * EQUATION EXPLORER - Motor de Grafo de Conocimiento Físico
+ * EQUATION EXPLORER - Motor de Grafo de Conocimiento Físico / Physics Knowledge Graph Engine
  * Modela la topología bipartita y el árbol de derivaciones causales.
+ * Models the bipartite variable topology and causal derivation graph.
  */
 
 class PhysicsGraphEngine {
-  constructor(data) {
+  constructor(data, lang = 'es') {
     this.data = data || window.PHYSICS_DATA;
+    this.lang = lang === 'en' ? 'en' : 'es';
     this.nodes = new Map();
     this.edges = [];
     this.adjacency = new Map();
     this.buildGraph();
+  }
+
+  getLocalizedName(nameMap, fallback) {
+    if (!nameMap) return fallback;
+    if (this.lang === 'en') return nameMap.en || nameMap.es || fallback;
+    return nameMap.es || nameMap.en || fallback;
+  }
+
+  getLocalizedDescription(item) {
+    if (!item) return '';
+    if (this.lang === 'en') return item.description_en || item.description || '';
+    return item.description || item.description_en || '';
+  }
+
+  setLanguage(lang) {
+    this.lang = lang === 'en' ? 'en' : 'es';
+    for (const node of this.nodes.values()) {
+      node.label = this.getLocalizedName(node.data && node.data.name, node.rawId);
+      if (node.type === 'assumption' || node.type === 'equation') {
+        node.description = this.getLocalizedDescription(node.data);
+      }
+    }
   }
 
   buildGraph() {
@@ -25,7 +49,7 @@ class PhysicsGraphEngine {
         id: `quantity:${id}`,
         rawId: id,
         type: 'quantity',
-        label: q.name.es || q.name.en || id,
+        label: this.getLocalizedName(q.name, id),
         symbol: q.default_symbol || id,
         unit: q.default_unit || '',
         dimension: q.dimension || '',
@@ -42,7 +66,7 @@ class PhysicsGraphEngine {
         id: `constant:${id}`,
         rawId: id,
         type: 'constant',
-        label: c.name.es || c.name.en || id,
+        label: this.getLocalizedName(c.name, id),
         symbol: c.symbol || id,
         value: c.value,
         unit: c.unit || '',
@@ -58,8 +82,8 @@ class PhysicsGraphEngine {
         id: `assumption:${id}`,
         rawId: id,
         type: 'assumption',
-        label: a.name.es || a.name.en || id,
-        description: a.description || '',
+        label: this.getLocalizedName(a.name, id),
+        description: this.getLocalizedDescription(a),
         data: a
       };
       this.nodes.set(node.id, node);
@@ -73,10 +97,10 @@ class PhysicsGraphEngine {
         rawId: id,
         type: 'equation',
         domain: eq.domain || 'Mechanics',
-        label: eq.name.es || eq.name.en || id,
+        label: this.getLocalizedName(eq.name, id),
         expression: eq.expression,
         latex: eq.latex || eq.expression,
-        description: eq.description || '',
+        description: this.getLocalizedDescription(eq),
         variables: eq.variables || {},
         assumptions: eq.assumptions || [],
         derivesFrom: eq.derives_from || [],
@@ -133,8 +157,8 @@ class PhysicsGraphEngine {
   }
 
   /**
-   * Deducción hacia adelante (Forward Chaining):
-   * Determina todas las magnitudes que pueden calcularse a partir de un conjunto de magnitudes conocidas.
+   * Deducción hacia adelante / Forward Chaining:
+   * Determina todas las magnitudes calculables a partir de un conjunto de magnitudes conocidas.
    */
   findWhatCanCalculate(knownQuantityIds) {
     const knowns = new Set(knownQuantityIds);
@@ -170,7 +194,7 @@ class PhysicsGraphEngine {
             calculable.add(target.quantity);
             resolutionSteps.push({
               equationId: eqId,
-              equationName: eq.name.es || eq.name.en || eqId,
+              equationName: this.getLocalizedName(eq.name, eqId),
               latex: eq.latex || eq.expression,
               targetSymbol: target.symbol,
               targetQuantity: target.quantity,
@@ -189,8 +213,7 @@ class PhysicsGraphEngine {
   }
 
   /**
-   * Búsqueda de Camino de Derivación Causal (BFS) entre dos ecuaciones:
-   * Encuentra el camino mínimo de deducción a través de aristas 'derives_to'.
+   * Búsqueda de Camino de Derivación Causal (BFS) / Causal Derivation Path Search (BFS)
    */
   findDerivationPath(sourceEqId, targetEqId) {
     const sourceNode = `equation:${sourceEqId}`;
@@ -226,7 +249,8 @@ class PhysicsGraphEngine {
   }
 
   /**
-   * Resuelve el camino mínimo entre magnitudes conocidas y una incógnita objetivo:
+   * Resuelve el camino mínimo entre magnitudes conocidas y una incógnita objetivo.
+   * Finds the minimal solving chain from known quantities to a target quantity.
    */
   findSolvingPath(knownQuantityIds, targetQuantityId) {
     const { calculableQuantities, steps } = this.findWhatCanCalculate(knownQuantityIds);
@@ -258,31 +282,31 @@ class PhysicsGraphEngine {
   }
 
   /**
-   * Filtrar subgrafo por dominio y término de búsqueda
+   * Filtrar subgrafo por dominio y término de búsqueda / Filter subgraph by domain and search query
    */
   filterGraph(domainFilter = 'all', searchQuery = '') {
     const query = searchQuery.trim().toLowerCase();
     const matchedNodeIds = new Set();
 
     for (const [id, node] of this.nodes) {
-      // Filtro de Dominio
       if (domainFilter !== 'all') {
         if (node.type === 'equation' && node.domain !== domainFilter) continue;
       }
 
-      // Filtro de Búsqueda
       if (query) {
+        const nameObj = (node.data && node.data.name) || {};
         const matchLabel = node.label.toLowerCase().includes(query);
+        const matchEs = (nameObj.es || '').toLowerCase().includes(query);
+        const matchEn = (nameObj.en || '').toLowerCase().includes(query);
         const matchId = node.rawId.toLowerCase().includes(query);
         const matchSymbol = (node.symbol || '').toLowerCase().includes(query);
         const matchExpr = (node.expression || '').toLowerCase().includes(query);
-        if (!matchLabel && !matchId && !matchSymbol && !matchExpr) continue;
+        if (!matchLabel && !matchEs && !matchEn && !matchId && !matchSymbol && !matchExpr) continue;
       }
 
       matchedNodeIds.add(id);
     }
 
-    // Incluir nodos vecinos inmediatos si la búsqueda fue muy específica para mantener contexto
     if (query && matchedNodeIds.size > 0 && matchedNodeIds.size < 15) {
       const expansion = new Set(matchedNodeIds);
       for (const id of matchedNodeIds) {

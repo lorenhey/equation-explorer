@@ -1,3 +1,8 @@
+"""Registro en memoria y validador referencial del corpus YAML de física.
+
+In-memory registry and referential validator for the YAML physics corpus.
+"""
+
 import os
 import yaml
 from typing import Dict, List

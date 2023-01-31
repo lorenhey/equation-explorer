@@ -1,8 +1,8 @@
 /* ==========================================================================
    EQUATION EXPLORER
-   Manual de referencia física · Blanco (#ffffff) y negro (#000000) clásicos
-   Tema por defecto: Sistema (prefers-color-scheme), con conmutador Claro/Oscuro.
-   Dedicado al dominio público (CC0 1.0 Universal).
+   Manual de referencia física / Physics Reference Manual · Blanco (#ffffff) y negro (#000000)
+   Tema por defecto: Sistema (prefers-color-scheme), con conmutadores ES/EN y Claro/Oscuro.
+   Dedicado al dominio público / Dedicated to the public domain (CC0 1.0 Universal).
    ========================================================================== */
 
 :root {
@@ -137,6 +137,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html, body {
   margin: 0;
   padding: 0;
@@ -227,6 +231,46 @@ summary:focus-visible {
 .masthead {
   padding-bottom: 0.9rem;
   border-bottom: 2px solid var(--rule-strong);
+}
+
+.masthead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.lang-switcher {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--rule-strong);
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  border: none;
+  border-right: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0.18rem 0.42rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+.lang-btn:last-child {
+  border-right: none;
+}
+
+.lang-btn:hover {
+  background: var(--bg-hover);
+}
+
+.lang-btn.active {
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 700;
 }
 
 .masthead-title {

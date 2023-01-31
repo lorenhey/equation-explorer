@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Equation Explorer — Grafo computable de ecuaciones físicas</title>
-  <meta name="description" content="Grafo de conocimiento computable para explorar, derivar, verificar dimensionalmente y resolver 137 ecuaciones de física en el Sistema Internacional (SI).">
+  <meta name="description" content="Grafo de conocimiento computable para explorar, derivar, verificar dimensionalmente y resolver 137 ecuaciones de física en el Sistema Internacional (SI). / Computable knowledge graph to explore, derive, dimensionally verify, and solve 137 physics equations in the International System of Units (SI).">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23fff'%3E%3D%3C/text%3E%3C/svg%3E">
 
   <script>
@@ -32,50 +32,56 @@
     <!-- Índice lateral izquierdo (referencia clásica de documentación técnica) -->
     <aside class="doc-sidebar" aria-label="Navegación principal">
       <header class="masthead">
-        <div class="masthead-title">Equation Explorer</div>
-        <div class="masthead-sub">v2.0.0 · SI · 137 ecuaciones</div>
+        <div class="masthead-top">
+          <div class="masthead-title">Equation Explorer</div>
+          <div class="lang-switcher" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" data-lang-choice="es" aria-pressed="true">ES</button>
+            <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+        <div class="masthead-sub" data-i18n="masthead_sub">v1.8.0 · SI · 137 ecuaciones</div>
       </header>
 
       <nav class="nav-index" aria-label="Secciones">
         <button type="button" class="nav-index-btn active" data-tab="graph" aria-current="page">
-          <span class="nav-num">1.</span> Grafo causal
+          <span class="nav-num">1.</span> <span data-i18n="nav_graph">Grafo causal</span>
         </button>
         <button type="button" class="nav-index-btn" data-tab="solver" aria-current="false">
-          <span class="nav-num">2.</span> Resolvedor e inferencia
+          <span class="nav-num">2.</span> <span data-i18n="nav_solver">Resolvedor e inferencia</span>
         </button>
         <button type="button" class="nav-index-btn" data-tab="catalog" aria-current="false">
-          <span class="nav-num">3.</span> Catálogo del corpus
+          <span class="nav-num">3.</span> <span data-i18n="nav_catalog">Catálogo del corpus</span>
         </button>
         <button type="button" class="nav-index-btn" data-tab="treatise" aria-current="false">
-          <span class="nav-num">4.</span> Modelo formal
+          <span class="nav-num">4.</span> <span data-i18n="nav_treatise">Modelo formal</span>
         </button>
         <button type="button" class="nav-index-btn" data-tab="cli" aria-current="false">
-          <span class="nav-num">5.</span> CLI y Python (eqx)
+          <span class="nav-num">5.</span> <span data-i18n="nav_cli">CLI y Python (eqx)</span>
         </button>
       </nav>
 
       <div class="sidebar-block">
-        <div class="sidebar-label" id="theme-group-label">Tema</div>
+        <div class="sidebar-label" id="theme-group-label" data-i18n="theme_label">Tema</div>
         <div class="theme-switcher" role="group" aria-labelledby="theme-group-label">
-          <button type="button" class="theme-btn active" data-theme-choice="system" aria-pressed="true">Sistema</button>
-          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Claro</button>
-          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Oscuro</button>
+          <button type="button" class="theme-btn active" data-theme-choice="system" aria-pressed="true" data-i18n="theme_system">Sistema</button>
+          <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" data-i18n="theme_light">Claro</button>
+          <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" data-i18n="theme_dark">Oscuro</button>
         </div>
       </div>
 
       <div class="sidebar-block sidebar-meta">
-        <div class="sidebar-label">Corpus cargado</div>
+        <div class="sidebar-label" data-i18n="corpus_loaded">Corpus cargado</div>
         <dl class="sidebar-dl">
-          <div><dt>Ecuaciones</dt><dd>137</dd></div>
-          <div><dt>Magnitudes</dt><dd>30</dd></div>
-          <div><dt>Constantes</dt><dd>8</dd></div>
-          <div><dt>Hipótesis</dt><dd>12</dd></div>
+          <div><dt data-i18n="stat_equations">Ecuaciones</dt><dd>137</dd></div>
+          <div><dt data-i18n="stat_quantities">Magnitudes</dt><dd>30</dd></div>
+          <div><dt data-i18n="stat_constants">Constantes</dt><dd>8</dd></div>
+          <div><dt data-i18n="stat_assumptions">Hipótesis</dt><dd>12</dd></div>
         </dl>
       </div>
 
       <div class="sidebar-block sidebar-links">
-        <a href="https://github.com/lorenhey/equation-explorer" target="_blank" rel="noopener noreferrer">Código fuente (GitHub)</a>
-        <a href="LICENSE">Licencia CC0 1.0</a>
+        <a href="https://github.com/lorenhey/equation-explorer" target="_blank" rel="noopener noreferrer" data-i18n="link_source">Código fuente (GitHub)</a>
+        <a href="LICENSE" data-i18n="link_license">Licencia CC0 1.0</a>
       </div>
     </aside>
 
@@ -89,30 +95,30 @@
         <section class="tab-panel active" id="tab-graph" aria-label="Grafo causal">
           <div class="graph-toolbar">
             <div class="toolbar-row">
-              <div class="domain-filter-group" role="group" aria-label="Filtrar por dominio">
-                <button type="button" class="domain-filter-btn active" data-domain="all" aria-pressed="true">Todos (137)</button>
-                <button type="button" class="domain-filter-btn" data-domain="Mechanics" aria-pressed="false">Mecánica</button>
-                <button type="button" class="domain-filter-btn" data-domain="Thermodynamics" aria-pressed="false">Termodinámica</button>
-                <button type="button" class="domain-filter-btn" data-domain="Electromagnetism" aria-pressed="false">Electromagnetismo</button>
-                <button type="button" class="domain-filter-btn" data-domain="Relativity" aria-pressed="false">Relatividad</button>
+              <div class="domain-filter-group" role="group" aria-label="Filtrar por dominio" data-i18n-aria="filter_domain_aria">
+                <button type="button" class="domain-filter-btn active" data-domain="all" aria-pressed="true" data-i18n="domain_all">Todos (137)</button>
+                <button type="button" class="domain-filter-btn" data-domain="Mechanics" aria-pressed="false" data-i18n="domain_mech">Mecánica</button>
+                <button type="button" class="domain-filter-btn" data-domain="Thermodynamics" aria-pressed="false" data-i18n="domain_thermo">Termodinámica</button>
+                <button type="button" class="domain-filter-btn" data-domain="Electromagnetism" aria-pressed="false" data-i18n="domain_em">Electromagnetismo</button>
+                <button type="button" class="domain-filter-btn" data-domain="Relativity" aria-pressed="false" data-i18n="domain_rel">Relatividad</button>
               </div>
 
               <div class="toolbar-controls">
-                <input type="search" id="graph-search" placeholder="Buscar símbolo, magnitud o ecuación..." aria-label="Buscar en el grafo">
-                <button type="button" class="btn-outline" id="btn-center-graph">Centrar</button>
-                <button type="button" class="btn-outline" id="btn-pause-physics">Pausar simulación</button>
-                <button type="button" class="btn-outline" id="btn-clear-highlight">Limpiar resaltado</button>
+                <input type="search" id="graph-search" placeholder="Buscar símbolo, magnitud o ecuación..." aria-label="Buscar en el grafo" data-i18n-placeholder="graph_search_ph" data-i18n-aria="graph_search_aria">
+                <button type="button" class="btn-outline" id="btn-center-graph" data-i18n="btn_center">Centrar</button>
+                <button type="button" class="btn-outline" id="btn-pause-physics" data-i18n="btn_pause">Pausar simulación</button>
+                <button type="button" class="btn-outline" id="btn-clear-highlight" data-i18n="btn_clear_highlight">Limpiar resaltado</button>
               </div>
             </div>
 
             <details class="path-finder-details">
-              <summary>Buscar camino de derivación causal entre dos ecuaciones</summary>
+              <summary data-i18n="path_summary">Buscar camino de derivación causal entre dos ecuaciones</summary>
               <div class="path-finder-form">
-                <label for="path-source-eq">Origen:</label>
+                <label for="path-source-eq" data-i18n="path_source_lbl">Origen:</label>
                 <select id="path-source-eq"></select>
-                <label for="path-target-eq">Destino:</label>
+                <label for="path-target-eq" data-i18n="path_target_lbl">Destino:</label>
                 <select id="path-target-eq"></select>
-                <button type="button" class="btn-solid" id="btn-find-path">Trazar camino</button>
+                <button type="button" class="btn-solid" id="btn-find-path" data-i18n="btn_find_path">Trazar camino</button>
               </div>
               <div id="path-finder-output"></div>
             </details>
@@ -125,24 +131,24 @@
 
             <aside class="node-inspector" id="node-inspector" aria-hidden="true" aria-label="Detalle del nodo">
               <div class="inspector-header">
-                <h3>Inspección de nodo</h3>
-                <button type="button" class="btn-close" id="btn-close-inspector" aria-label="Cerrar inspector">&times;</button>
+                <h3 data-i18n="inspector_title">Inspección de nodo</h3>
+                <button type="button" class="btn-close" id="btn-close-inspector" aria-label="Cerrar inspector" data-i18n-aria="inspector_close_aria">&times;</button>
               </div>
               <div class="inspector-body" id="inspector-content">
-                <p class="muted">Seleccioná cualquier nodo del grafo para consultar sus variables, unidades e hipótesis.</p>
+                <p class="muted" data-i18n="inspector_empty">Seleccioná cualquier nodo del grafo para consultar sus variables, unidades e hipótesis.</p>
               </div>
             </aside>
           </div>
 
-          <div class="graph-legend" aria-label="Leyenda del grafo">
-            <span class="legend-item"><span class="swatch sw-circle sw-mech"></span>Mecánica</span>
-            <span class="legend-item"><span class="swatch sw-circle sw-thermo"></span>Termodinámica</span>
-            <span class="legend-item"><span class="swatch sw-circle sw-em"></span>Electromagnetismo</span>
-            <span class="legend-item"><span class="swatch sw-circle sw-rel"></span>Relatividad</span>
-            <span class="legend-item"><span class="swatch sw-square"></span>Magnitud</span>
-            <span class="legend-item"><span class="swatch sw-diamond"></span>Constante</span>
-            <span class="legend-item"><span class="swatch sw-hollow"></span>Hipótesis</span>
-            <span class="legend-item"><span class="legend-arrow">--▸</span>Derivación</span>
+          <div class="graph-legend" aria-label="Leyenda del grafo" data-i18n-aria="legend_aria">
+            <span class="legend-item"><span class="swatch sw-circle sw-mech"></span><span data-i18n="domain_mech">Mecánica</span></span>
+            <span class="legend-item"><span class="swatch sw-circle sw-thermo"></span><span data-i18n="domain_thermo">Termodinámica</span></span>
+            <span class="legend-item"><span class="swatch sw-circle sw-em"></span><span data-i18n="domain_em">Electromagnetismo</span></span>
+            <span class="legend-item"><span class="swatch sw-circle sw-rel"></span><span data-i18n="domain_rel">Relatividad</span></span>
+            <span class="legend-item"><span class="swatch sw-square"></span><span data-i18n="legend_qty">Magnitud</span></span>
+            <span class="legend-item"><span class="swatch sw-diamond"></span><span data-i18n="legend_const">Constante</span></span>
+            <span class="legend-item"><span class="swatch sw-hollow"></span><span data-i18n="legend_assump">Hipótesis</span></span>
+            <span class="legend-item"><span class="legend-arrow">--▸</span><span data-i18n="legend_deriv">Derivación</span></span>
           </div>
         </section>
 
@@ -152,23 +158,23 @@
         <section class="tab-panel" id="tab-solver" aria-label="Resolvedor e inferencia">
           <div class="page-wrap">
             <header class="page-header">
-              <h1>Resolvedor e inferencia causal</h1>
-              <p class="page-lead">Despeje multidireccional de ecuaciones del corpus con evaluación en unidades del SI y encadenamiento hacia adelante (<em>forward chaining</em>) entre magnitudes.</p>
+              <h1 data-i18n="solver_h1">Resolvedor e inferencia causal</h1>
+              <p class="page-lead" data-i18n="solver_lead">Despeje multidireccional de ecuaciones del corpus con evaluación en unidades del SI y encadenamiento hacia adelante (forward chaining) entre magnitudes.</p>
             </header>
 
             <div class="solver-layout">
               <aside class="solver-rail">
                 <fieldset class="control-group">
-                  <legend>Escenarios de referencia (8)</legend>
+                  <legend data-i18n="presets_legend">Escenarios de referencia (8)</legend>
                   <div class="presets-list" id="presets-list"></div>
                 </fieldset>
 
                 <fieldset class="control-group">
-                  <legend>Inferencia hacia adelante</legend>
-                  <p class="field-hint">Marcá las magnitudes conocidas y elegí la incógnita objetivo:</p>
+                  <legend data-i18n="fc_legend">Inferencia hacia adelante</legend>
+                  <p class="field-hint" data-i18n="fc_hint">Marcá las magnitudes conocidas y elegí la incógnita objetivo:</p>
                   <div class="knowns-list" id="knowns-chips"></div>
 
-                  <label class="block-label" for="target-quantity-select">Magnitud objetivo:</label>
+                  <label class="block-label" for="target-quantity-select" data-i18n="fc_target_lbl">Magnitud objetivo:</label>
                   <select id="target-quantity-select"></select>
 
                   <div id="custom-derivation-output"></div>
@@ -186,27 +192,27 @@
         <section class="tab-panel" id="tab-catalog" aria-label="Catálogo del corpus">
           <div class="page-wrap">
             <header class="page-header">
-              <h1>Catálogo del corpus</h1>
-              <p class="page-lead">Índice completo de las 137 ecuaciones, 30 magnitudes físicas, 8 constantes universales (CODATA) y 12 hipótesis de validez.</p>
+              <h1 data-i18n="catalog_h1">Catálogo del corpus</h1>
+              <p class="page-lead" data-i18n="catalog_lead">Índice completo de las 137 ecuaciones, 30 magnitudes físicas, 8 constantes universales (CODATA) y 12 hipótesis de validez.</p>
             </header>
 
             <div class="catalog-toolbar">
-              <div class="catalog-tabs" id="catalog-filter-tabs" role="group" aria-label="Secciones del catálogo">
-                <button type="button" class="catalog-tab-btn active" data-catalog-section="equations" aria-pressed="true">Ecuaciones (137)</button>
-                <button type="button" class="catalog-tab-btn" data-catalog-section="quantities" aria-pressed="false">Magnitudes (30)</button>
-                <button type="button" class="catalog-tab-btn" data-catalog-section="constants" aria-pressed="false">Constantes (8)</button>
-                <button type="button" class="catalog-tab-btn" data-catalog-section="assumptions" aria-pressed="false">Hipótesis (12)</button>
+              <div class="catalog-tabs" id="catalog-filter-tabs" role="group" aria-label="Secciones del catálogo" data-i18n-aria="catalog_sections_aria">
+                <button type="button" class="catalog-tab-btn active" data-catalog-section="equations" aria-pressed="true" data-i18n="cat_tab_eq">Ecuaciones (137)</button>
+                <button type="button" class="catalog-tab-btn" data-catalog-section="quantities" aria-pressed="false" data-i18n="cat_tab_qty">Magnitudes (30)</button>
+                <button type="button" class="catalog-tab-btn" data-catalog-section="constants" aria-pressed="false" data-i18n="cat_tab_const">Constantes (8)</button>
+                <button type="button" class="catalog-tab-btn" data-catalog-section="assumptions" aria-pressed="false" data-i18n="cat_tab_assump">Hipótesis (12)</button>
               </div>
 
               <div class="catalog-filters">
-                <select id="catalog-domain-filter" aria-label="Filtrar ecuaciones por dominio">
-                  <option value="all">Todos los dominios</option>
-                  <option value="Mechanics">Mecánica</option>
-                  <option value="Thermodynamics">Termodinámica</option>
-                  <option value="Electromagnetism">Electromagnetismo</option>
-                  <option value="Relativity">Relatividad</option>
+                <select id="catalog-domain-filter" aria-label="Filtrar ecuaciones por dominio" data-i18n-aria="cat_domain_aria">
+                  <option value="all" data-i18n="cat_domain_all">Todos los dominios</option>
+                  <option value="Mechanics" data-i18n="domain_mech">Mecánica</option>
+                  <option value="Thermodynamics" data-i18n="domain_thermo">Termodinámica</option>
+                  <option value="Electromagnetism" data-i18n="domain_em">Electromagnetismo</option>
+                  <option value="Relativity" data-i18n="domain_rel">Relatividad</option>
                 </select>
-                <input type="search" id="catalog-search" placeholder="Filtrar por ID, nombre, símbolo o expresión..." aria-label="Filtrar catálogo">
+                <input type="search" id="catalog-search" placeholder="Filtrar por ID, nombre, símbolo o expresión..." aria-label="Filtrar catálogo" data-i18n-placeholder="cat_search_ph" data-i18n-aria="cat_search_aria">
               </div>
             </div>
 
@@ -218,10 +224,10 @@
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>Dominio</th>
-                      <th>Ecuación</th>
-                      <th>Expresión</th>
-                      <th>Acciones</th>
+                      <th data-i18n="th_domain">Dominio</th>
+                      <th data-i18n="th_equation">Ecuación</th>
+                      <th data-i18n="th_expression">Expresión</th>
+                      <th data-i18n="th_actions">Acciones</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -235,11 +241,11 @@
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>Magnitud</th>
-                      <th>Símbolo</th>
-                      <th>Dimensión</th>
-                      <th>Unidad SI</th>
-                      <th>Tipo</th>
+                      <th data-i18n="th_quantity">Magnitud</th>
+                      <th data-i18n="th_symbol">Símbolo</th>
+                      <th data-i18n="th_dimension">Dimensión</th>
+                      <th data-i18n="th_si_unit">Unidad SI</th>
+                      <th data-i18n="th_type">Tipo</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -253,11 +259,11 @@
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>Constante</th>
-                      <th>Símbolo</th>
-                      <th>Valor</th>
-                      <th>Unidad SI</th>
-                      <th>Referencia</th>
+                      <th data-i18n="th_constant">Constante</th>
+                      <th data-i18n="th_symbol">Símbolo</th>
+                      <th data-i18n="th_value">Valor</th>
+                      <th data-i18n="th_si_unit">Unidad SI</th>
+                      <th data-i18n="th_reference">Referencia</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -271,9 +277,9 @@
                   <thead>
                     <tr>
                       <th>ID</th>
-                      <th>Hipótesis</th>
-                      <th>Descripción</th>
-                      <th class="num-col">Ecuaciones</th>
+                      <th data-i18n="th_assumption">Hipótesis</th>
+                      <th data-i18n="th_description">Descripción</th>
+                      <th class="num-col" data-i18n="th_equations">Ecuaciones</th>
                     </tr>
                   </thead>
                   <tbody></tbody>
@@ -286,12 +292,12 @@
         <!-- ================================================================
              SECCIÓN 4: MODELO FORMAL
              ================================================================ -->
-        <section class="tab-panel" id="tab-treatise" aria-label="Modelo formal">
+        <section class="tab-panel" id="tab-treatise" aria-label="Modelo formal" data-i18n-aria="nav_treatise">
           <div class="page-wrap">
-            <article class="prose-doc">
+            <article class="prose-doc" data-lang-block="es">
               <header class="page-header">
                 <h1>Modelo formal del grafo de conocimiento</h1>
-                <p class="doc-meta">Sistema Internacional (SI) · Corpus v2.0.0 · 137 ecuaciones, 30 magnitudes, 8 constantes, 12 hipótesis</p>
+                <p class="doc-meta">Sistema Internacional (SI) · Corpus v1.8.0 · 137 ecuaciones, 30 magnitudes, 8 constantes, 12 hipótesis</p>
               </header>
 
               <section class="prose-section">
@@ -376,15 +382,104 @@ sino:
                 </p>
               </section>
             </article>
+
+            <article class="prose-doc" data-lang-block="en" hidden>
+              <header class="page-header">
+                <h1>Formal Model of the Knowledge Graph</h1>
+                <p class="doc-meta">International System of Units (SI) · Corpus v1.8.0 · 137 equations, 30 quantities, 8 constants, 12 assumptions</p>
+              </header>
+
+              <section class="prose-section">
+                <h2>1. Problem statement</h2>
+                <p>
+                  In physics and engineering, an isolated formula is rarely enough to solve a problem: you need to know which quantities it connects, which units it operates in, what more general laws it derives from, and under which assumptions it breaks down.
+                </p>
+                <p>
+                  <strong>Equation Explorer</strong> represents this knowledge as a computable graph in which each equation behaves as a multidirectional algebraic relation —not a fixed input/output function— paired with dimensional metadata and explicit validity assumptions.
+                </p>
+              </section>
+
+              <section class="prose-section">
+                <h2>2. Mixed-graph partition</h2>
+                <p>
+                  The model is formalized as a directed graph <span class="math-expr"><var>G</var> = (<var>V</var>, <var>E</var>)</span> whose vertex set is partitioned into four disjoint classes:
+                </p>
+                <div class="definition-block">
+                  <div class="definition-title">Definition 1 — Vertex sets</div>
+                  <div class="math-expr math-display-block">
+                    <var>V</var><span class="m-op">=</span><var>V</var><sub>E</sub><span class="m-op">∪</span><var>V</var><sub>Q</sub><span class="m-op">∪</span><var>V</var><sub>C</sub><span class="m-op">∪</span><var>V</var><sub>A</sub>
+                  </div>
+                  <ul>
+                    <li><span class="math-expr"><var>V</var><sub>E</sub></span>: physical equation nodes (137 in the current corpus).</li>
+                    <li><span class="math-expr"><var>V</var><sub>Q</sub></span>: measurable physical quantity nodes (30 scalar and vector quantities).</li>
+                    <li><span class="math-expr"><var>V</var><sub>C</sub></span>: universal physical constants (<var>G</var>, <var>g</var>, <var>c</var>, <var>R</var>, <var>k</var><sub>B</sub>, <var>ε</var><sub>0</sub>, <var>μ</var><sub>0</sub>, <var>e</var>).</li>
+                    <li><span class="math-expr"><var>V</var><sub>A</sub></span>: validity assumptions and constraints (point mass, small angles, ideal gas, flat spacetime, etc.).</li>
+                  </ul>
+                </div>
+                <p>Edges <span class="math-expr"><var>E</var></span> capture three kinds of relation:</p>
+                <ol>
+                  <li><strong>Bipartite participation (<span class="math-expr"><var>E</var><sub>var</sub></span>):</strong> links each equation to its quantities and constants, allowing queries over missing variables or isolatable unknowns.</li>
+                  <li><strong>Causal derivation (<span class="math-expr"><var>E</var><sub>der</sub></span>):</strong> directed edges between equations (<code>derives_from</code> / <code>derives_to</code>). Combining universal gravitation with centripetal force yields circular orbital velocity <span class="math-expr"><var>v</var> = <span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand"><span class="m-frac"><span class="m-num"><var>G</var><var>M</var></span><span class="m-den"><var>r</var></span></span></span></span></span> and, from it, Kepler's third law <span class="math-expr"><var>T</var> = 2π <span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand"><span class="m-frac"><span class="m-num"><var>r</var><sup>3</sup></span><span class="m-den"><var>G</var><var>M</var></span></span></span></span></span>.</li>
+                  <li><strong>Assumption dependency (<span class="math-expr"><var>E</var><sub>assump</sub></span>):</strong> links each equation to the physical assumptions that bound its domain of validity.</li>
+                </ol>
+              </section>
+
+              <section class="prose-section">
+                <h2>3. SI dimensional consistency</h2>
+                <p>
+                  Every physical quantity <span class="math-expr"><var>q</var></span> carries an exponent vector over the seven base dimensions of the International System of Units:
+                </p>
+                <div class="math-expr math-display-block">
+                  dim(<var>q</var>) = [M]<sup><var>α</var></sup> · [L]<sup><var>β</var></sup> · [T]<sup><var>γ</var></sup> · [I]<sup><var>δ</var></sup> · [Θ]<sup><var>ε</var></sup> · [N]<sup><var>ζ</var></sup> · [J]<sup><var>η</var></sup>
+                </div>
+                <p>
+                  In the Python package, <code>eqx lint</code> substitutes each variable with its declared SI unit via <code>Pint</code> and checks dimensional homogeneity across the YAML corpus.
+                </p>
+              </section>
+
+              <section class="prose-section">
+                <h2>4. Forward-chaining inference algorithm</h2>
+                <p>
+                  Given a set of known quantities <span class="math-expr"><var>K</var> ⊂ <var>V</var><sub>Q</sub></span> and a target unknown <span class="math-expr"><var>q</var><sub>obj</sub></span>, the web engine computes the transitive closure by forward chaining and backtracks only the minimal steps required:
+                </p>
+                <pre class="code-block">Known      ← K ∪ V_C
+Calculable ← ∅
+Steps      ← []
+
+repeat while changes occur:
+  for each equation e ∈ V_E:
+    Unknowns(e) ← Vars(e) \ Known
+    if |Unknowns(e)| = 1:
+      target ← sole element of Unknowns(e)
+      Known ← Known ∪ {target}
+      Calculable ← Calculable ∪ {target}
+      append (e, target) to Steps
+
+if q_obj ∈ Calculable:
+  return minimal subchain by backtracking from q_obj
+else:
+  report that q_obj is not reachable from K</pre>
+              </section>
+
+              <section class="prose-section">
+                <h2>5. Validity domain and assumptions</h2>
+                <p>
+                  No physical expression holds outside the assumptions under which it was derived. The simple pendulum period <span class="math-expr"><var>T</var> = 2π <span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand"><span class="m-frac"><span class="m-num"><var>L</var></span><span class="m-den"><var>g</var></span></span></span></span></span> assumes small angles (<span class="math-expr">sin <var>θ</var> ≈ <var>θ</var></span>); Newtonian mechanics breaks down as <span class="math-expr"><var>v</var> → <var>c</var></span> and requires the Lorentz factor <span class="math-expr"><var>γ</var> = <span class="m-frac"><span class="m-num">1</span><span class="m-den"><span class="m-sqrt"><span class="m-rad">√</span><span class="m-radicand">1 − <var>v</var><sup>2</sup>/<var>c</var><sup>2</sup></span></span></span></span></span>.
+                </p>
+                <p>
+                  Keeping assumptions as explicit nodes makes it possible to inspect which conditions underpin each equation (<code>eqx what-breaks</code>) and search for more general parent forms when relaxing a constraint (<code>eqx generalize</code>).
+                </p>
+              </section>
+            </article>
           </div>
         </section>
 
         <!-- ================================================================
              SECCIÓN 5: CLI Y BIBLIOTECA PYTHON (EQX)
              ================================================================ -->
-        <section class="tab-panel" id="tab-cli" aria-label="CLI y biblioteca Python">
+        <section class="tab-panel" id="tab-cli" aria-label="CLI y biblioteca Python" data-i18n-aria="nav_cli">
           <div class="page-wrap">
-            <article class="prose-doc">
+            <article class="prose-doc" data-lang-block="es">
               <header class="page-header">
                 <h1>CLI (<code>eqx</code>) y biblioteca Python</h1>
                 <p class="page-lead">Documentación de la herramienta local en Python 3.10+ respaldada por SymPy, Pint, NetworkX, Pydantic y Typer.</p>
@@ -481,7 +576,110 @@ print(solver.validate_dimensions("newton.second_law"))  # True</pre>
                 <pre class="code-block"># Ejecutar pruebas automatizadas
 pytest tests/ -v
 
-# Levantar interfaz local opcional con Streamlit
+# Levantar interfaz local opcional con Streamlit (selector ES / EN)
+streamlit run equation_explorer/ui/app.py</pre>
+              </section>
+            </article>
+
+            <article class="prose-doc" data-lang-block="en" hidden>
+              <header class="page-header">
+                <h1>CLI (<code>eqx</code>) and Python Library</h1>
+                <p class="page-lead">Documentation for the local Python 3.10+ tool backed by SymPy, Pint, NetworkX, Pydantic, and Typer.</p>
+              </header>
+
+              <section class="prose-section">
+                <h2>1. Local installation</h2>
+                <pre class="code-block">git clone https://github.com/lorenhey/equation-explorer.git
+cd equation-explorer
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+source .venv/bin/activate
+pip install -e .</pre>
+              </section>
+
+              <section class="prose-section">
+                <h2>2. Available <code>eqx</code> commands</h2>
+                <div class="table-wrap">
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th>Command</th>
+                        <th>Description</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono nowrap">eqx show &lt;equation_id&gt;</td>
+                        <td>Displays the expression, variable/constant table, and validity assumptions of an equation.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx solve &lt;eq_id&gt; &lt;target&gt;</td>
+                        <td>Symbolically isolates the target variable using SymPy.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx path &lt;source&gt; &lt;target&gt;</td>
+                        <td>Finds a directed derivation path between two equations in the knowledge graph.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx possible -k &lt;q1&gt; [-k &lt;q2&gt;]</td>
+                        <td>Lists quantities calculable in one step from the given known quantities.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx missing &lt;eq_id&gt; -k &lt;q1&gt;</td>
+                        <td>Lists the quantities still missing to evaluate the specified equation.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx what-breaks &lt;eq_id&gt;</td>
+                        <td>Lists the validity assumptions required by the equation.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx generalize &lt;eq_id&gt; --remove &lt;hyp&gt;</td>
+                        <td>Searches for a more general parent equation without the specified assumption.</td>
+                      </tr>
+                      <tr>
+                        <td class="mono nowrap">eqx lint</td>
+                        <td>Validates YAML/Pydantic schemas, SI dimensional consistency (Pint), and isolated equations.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3>Real examples</h3>
+                <pre class="code-block">eqx show newton.second_law
+eqx --lang en show newton.second_law
+eqx solve newton.second_law a
+eqx path newton.second_law orbital.kepler_third
+eqx possible -k mass -k acceleration
+eqx what-breaks pendulum.period
+eqx lint</pre>
+              </section>
+
+              <section class="prose-section">
+                <h2>3. Python library usage</h2>
+                <pre class="code-block">from equation_explorer.core.registry import Registry
+from equation_explorer.graph.knowledge_graph import PhysicsGraph
+from equation_explorer.solver.engine import SolverEngine
+
+reg = Registry()
+reg.load_from_directory("corpus")
+reg.validate()
+
+graph = PhysicsGraph(reg)
+print(graph.path_between_equations("newton.second_law", "orbital.kepler_third"))
+
+solver = SolverEngine(reg)
+print(solver.solve_equation("newton.second_law", "a"))  # [F/m]
+print(solver.validate_dimensions("newton.second_law"))  # True</pre>
+              </section>
+
+              <section class="prose-section">
+                <h2>4. Local Streamlit UI and tests</h2>
+                <pre class="code-block"># Run automated tests
+pytest tests/ -v
+
+# Start optional local Streamlit interface (ES / EN switch)
 streamlit run equation_explorer/ui/app.py</pre>
               </section>
             </article>
@@ -491,11 +689,17 @@ streamlit run equation_explorer/ui/app.py</pre>
       </main>
 
       <footer class="doc-footer">
-        <div>
+        <div data-lang-block="es">
           <strong>Equation Explorer</strong> · Obra original dedicada al
           <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Dominio Público — CC0 1.0 Universal</a>
           (<a href="LICENSE">texto legal completo</a>).
           Las dependencias externas de Python (SymPy, Pint, NetworkX, Pydantic, Typer, Streamlit) conservan sus respectivas licencias.
+        </div>
+        <div data-lang-block="en" hidden>
+          <strong>Equation Explorer</strong> · Original work dedicated to the
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">Public Domain — CC0 1.0 Universal</a>
+          (<a href="LICENSE">full legal text</a>).
+          External Python dependencies (SymPy, Pint, NetworkX, Pydantic, Typer, Streamlit) retain their respective licenses.
         </div>
         <div class="footer-links">
           <a href="https://github.com/lorenhey/equation-explorer" target="_blank" rel="noopener noreferrer">lorenhey/equation-explorer</a>

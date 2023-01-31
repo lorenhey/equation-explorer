@@ -1,6 +1,6 @@
 /**
- * EQUATION EXPLORER - Base de Conocimiento Físico Computable
- * Autogenerado a partir del corpus formal de física.
+ * EQUATION EXPLORER - Base de Conocimiento Físico Computable / Computable Physics Knowledge Base
+ * Autogenerado a partir del corpus formal de física / Auto-generated from the formal physics corpus.
  * Contiene 137 ecuaciones, 30 magnitudes, 8 constantes y 12 hipótesis.
  */
 
@@ -11,40 +11,48 @@ window.PHYSICS_DATA = {
     totalQuantities: 30,
     totalConstants: 8,
     totalAssumptions: 12,
-    generatedAt: "2026-10-18"
+    generatedAt: "2023-10-18"
   },
   domains: {
   "Mechanics": {
     "id": "Mechanics",
     "name": "Mecánica Clásica y Gravitación",
+    "name_en": "Classical Mechanics and Gravitation",
     "color": "#f59e0b",
     "accent": "#fbbf24",
     "icon": "orbit",
-    "description": "Leyes fundamentales de Newton, dinámica de partículas, fuerzas centrales, cinemática rotacional, gravitación universal y órbitas keplerianas."
+    "description": "Leyes fundamentales de Newton, dinámica de partículas, fuerzas centrales, cinemática rotacional, gravitación universal y órbitas keplerianas.",
+    "description_en": "Newton's laws of motion, particle dynamics, central forces, circular kinematics, universal gravitation, and Keplerian orbits."
   },
   "Thermodynamics": {
     "id": "Thermodynamics",
     "name": "Termodinámica y Fenómenos Estadísticos",
+    "name_en": "Thermodynamics and Statistical Phenomena",
     "color": "#ef4444",
     "accent": "#f87171",
     "icon": "flame",
-    "description": "Principios de la termodinámica, gases ideales, trabajo cuasi-estático, ciclos térmicos, entropía y potenciales termodinámicos (entalpía, Gibbs, Helmholtz)."
+    "description": "Principios de la termodinámica, gases ideales, trabajo cuasi-estático, ciclos térmicos, entropía y potenciales termodinámicos (entalpía, Gibbs, Helmholtz).",
+    "description_en": "Laws of thermodynamics, ideal gases, quasi-static work, thermal cycles, entropy, and thermodynamic potentials (enthalpy, Gibbs, Helmholtz)."
   },
   "Electromagnetism": {
     "id": "Electromagnetism",
     "name": "Electromagnetismo y Teoría de Circuitos",
+    "name_en": "Electromagnetism and Circuit Theory",
     "color": "#06b6d4",
     "accent": "#22d3ee",
     "icon": "zap",
-    "description": "Ley de Ohm, electrostática, circuitos resistivos/reactivos, campos eléctricos y magnéticos estacionarios y propagación electromagnética."
+    "description": "Ley de Ohm, electrostática, circuitos resistivos/reactivos, campos eléctricos y magnéticos estacionarios y propagación electromagnética.",
+    "description_en": "Ohm's law, electrostatics, resistive and reactive circuits, static electric and magnetic fields, and electromagnetic propagation."
   },
   "Relativity": {
     "id": "Relativity",
     "name": "Relatividad Especial de Einstein",
+    "name_en": "Special Relativity",
     "color": "#a855f7",
     "accent": "#c084fc",
     "icon": "clock",
-    "description": "Transformaciones de Lorentz, cinemática en espacio-tiempo plano de Minkowski, dilatación temporal, contracción espacial y equivalencia masa-energía."
+    "description": "Transformaciones de Lorentz, cinemática en espacio-tiempo plano de Minkowski, dilatación temporal, contracción espacial y equivalencia masa-energía.",
+    "description_en": "Lorentz transformations, kinematics in flat Minkowski spacetime, time dilation, length contraction, and mass-energy equivalence."
   }
 },
   quantities: {
@@ -514,7 +522,8 @@ window.PHYSICS_DATA = {
       "en": "Vacuum",
       "es": "Vacío"
     },
-    "description": "El sistema no interactúa con un medio material resistivo o dispersivo."
+    "description": "El sistema no interactúa con un medio material resistivo o dispersivo.",
+    "description_en": "The medium is a perfect vacuum."
   },
   "static_fields": {
     "id": "static_fields",
@@ -522,7 +531,8 @@ window.PHYSICS_DATA = {
       "en": "Static Fields",
       "es": "Campos Estacionarios"
     },
-    "description": "Las derivadas temporales de los campos electrostáticos y magnetostáticos son nulas."
+    "description": "Las derivadas temporales de los campos electrostáticos y magnetostáticos son nulas.",
+    "description_en": "Fields do not change with time."
   },
   "point_mass": {
     "id": "point_mass",
@@ -530,7 +540,8 @@ window.PHYSICS_DATA = {
       "en": "Point Mass",
       "es": "Masa Puntual"
     },
-    "description": "Las dimensiones espaciales del cuerpo son despreciables frente a las distancias de interacción."
+    "description": "Las dimensiones espaciales del cuerpo son despreciables frente a las distancias de interacción.",
+    "description_en": "Objects are treated as dimensionless points."
   },
   "small_angle": {
     "id": "small_angle",
@@ -538,7 +549,8 @@ window.PHYSICS_DATA = {
       "en": "Small Angle Approximation",
       "es": "Pequeñas Oscilaciones"
     },
-    "description": "Aproximación lineal donde sin(θ) ≈ θ para ángulos pequeños (θ << 1 rad)."
+    "description": "Aproximación lineal donde sin(θ) ≈ θ para ángulos pequeños (θ << 1 rad).",
+    "description_en": "Angle is small enough that sin(theta) ~ theta."
   },
   "circular_orbit": {
     "id": "circular_orbit",
@@ -546,7 +558,8 @@ window.PHYSICS_DATA = {
       "en": "Circular Orbit",
       "es": "Órbita Circular"
     },
-    "description": "Excentricidad orbital e = 0, trayectoria con radio constante."
+    "description": "Excentricidad orbital e = 0, trayectoria con radio constante.",
+    "description_en": "The orbit is a perfect circle (eccentricity = 0)."
   },
   "flat_spacetime": {
     "id": "flat_spacetime",
@@ -554,7 +567,8 @@ window.PHYSICS_DATA = {
       "en": "Flat Spacetime",
       "es": "Espacio-Tiempo Plano de Minkowski"
     },
-    "description": "Efectos gravitacionales de curvatura son despreciables (Relatividad Especial)."
+    "description": "Efectos gravitacionales de curvatura son despreciables (Relatividad Especial).",
+    "description_en": "Minkowski spacetime without gravity."
   },
   "ideal_gas": {
     "id": "ideal_gas",
@@ -562,7 +576,8 @@ window.PHYSICS_DATA = {
       "en": "Ideal Gas",
       "es": "Gas Ideal"
     },
-    "description": "Partículas puntuales sin volumen propio ni interacciones intermoleculares a distancia."
+    "description": "Partículas puntuales sin volumen propio ni interacciones intermoleculares a distancia.",
+    "description_en": "The gas behaves ideally, with no intermolecular forces."
   },
   "isothermal": {
     "id": "isothermal",
@@ -570,7 +585,8 @@ window.PHYSICS_DATA = {
       "en": "Isothermal",
       "es": "Proceso Isotérmico"
     },
-    "description": "La temperatura del sistema termodinámico permanece estrictamente constante (ΔT = 0)."
+    "description": "La temperatura del sistema termodinámico permanece estrictamente constante (ΔT = 0).",
+    "description_en": "The process occurs at a constant temperature."
   },
   "isobaric": {
     "id": "isobaric",
@@ -578,7 +594,8 @@ window.PHYSICS_DATA = {
       "en": "Isobaric",
       "es": "Proceso Isobárico"
     },
-    "description": "La presión sobre el sistema permanece constante durante la transformación (ΔP = 0)."
+    "description": "La presión sobre el sistema permanece constante durante la transformación (ΔP = 0).",
+    "description_en": "The process occurs at a constant pressure."
   },
   "isochoric": {
     "id": "isochoric",
@@ -586,7 +603,8 @@ window.PHYSICS_DATA = {
       "en": "Isochoric",
       "es": "Proceso Isocórico"
     },
-    "description": "El volumen del sistema permanece constante, con trabajo mecánico de frontera nulo (W = 0)."
+    "description": "El volumen del sistema permanece constante, con trabajo mecánico de frontera nulo (W = 0).",
+    "description_en": "The process occurs at a constant volume."
   },
   "adiabatic": {
     "id": "adiabatic",
@@ -594,7 +612,8 @@ window.PHYSICS_DATA = {
       "en": "Adiabatic",
       "es": "Proceso Adiabático"
     },
-    "description": "El sistema no intercambia calor con el entorno térmico exterior (Q = 0)."
+    "description": "El sistema no intercambia calor con el entorno térmico exterior (Q = 0).",
+    "description_en": "No heat is exchanged with the environment."
   },
   "reversible": {
     "id": "reversible",
@@ -602,7 +621,8 @@ window.PHYSICS_DATA = {
       "en": "Reversible",
       "es": "Transformación Reversible"
     },
-    "description": "Proceso cuasi-estático sin disipación entrópica ni irreversibilidades internas."
+    "description": "Proceso cuasi-estático sin disipación entrópica ni irreversibilidades internas.",
+    "description_en": "The process is thermodynamically reversible."
   }
 },
   equations: {
@@ -633,7 +653,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Relación lineal de proporcionalidad directa entre la diferencia de potencial V y la corriente I a través de un conductor con resistencia R.",
     "derivation": null,
-    "latex": "V = I \\cdot R"
+    "latex": "V = I \\cdot R",
+    "description_en": "Linear proportionality between voltage drop V and electric current I across a conductor of resistance R."
   },
   "em_eq_1": {
     "id": "em_eq_1",
@@ -666,7 +687,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_1 = B_1 + C_1"
+    "latex": "A_1 = B_1 + C_1",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_2": {
     "id": "em_eq_2",
@@ -699,7 +721,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_2 = B_2 + C_2"
+    "latex": "A_2 = B_2 + C_2",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_3": {
     "id": "em_eq_3",
@@ -732,7 +755,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_3 = B_3 + C_3"
+    "latex": "A_3 = B_3 + C_3",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_4": {
     "id": "em_eq_4",
@@ -765,7 +789,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_4 = B_4 + C_4"
+    "latex": "A_4 = B_4 + C_4",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_5": {
     "id": "em_eq_5",
@@ -798,7 +823,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_5 = B_5 + C_5"
+    "latex": "A_5 = B_5 + C_5",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_6": {
     "id": "em_eq_6",
@@ -831,7 +857,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_6 = B_6 + C_6"
+    "latex": "A_6 = B_6 + C_6",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_7": {
     "id": "em_eq_7",
@@ -864,7 +891,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_7 = B_7 + C_7"
+    "latex": "A_7 = B_7 + C_7",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_8": {
     "id": "em_eq_8",
@@ -897,7 +925,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_8 = B_8 + C_8"
+    "latex": "A_8 = B_8 + C_8",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_9": {
     "id": "em_eq_9",
@@ -930,7 +959,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_9 = B_9 + C_9"
+    "latex": "A_9 = B_9 + C_9",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_10": {
     "id": "em_eq_10",
@@ -963,7 +993,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_10 = B_10 + C_10"
+    "latex": "A_10 = B_10 + C_10",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_11": {
     "id": "em_eq_11",
@@ -996,7 +1027,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_11 = B_11 + C_11"
+    "latex": "A_11 = B_11 + C_11",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_12": {
     "id": "em_eq_12",
@@ -1029,7 +1061,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_12 = B_12 + C_12"
+    "latex": "A_12 = B_12 + C_12",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_13": {
     "id": "em_eq_13",
@@ -1062,7 +1095,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_13 = B_13 + C_13"
+    "latex": "A_13 = B_13 + C_13",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_14": {
     "id": "em_eq_14",
@@ -1095,7 +1129,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_14 = B_14 + C_14"
+    "latex": "A_14 = B_14 + C_14",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_15": {
     "id": "em_eq_15",
@@ -1128,7 +1163,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_15 = B_15 + C_15"
+    "latex": "A_15 = B_15 + C_15",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_16": {
     "id": "em_eq_16",
@@ -1161,7 +1197,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_16 = B_16 + C_16"
+    "latex": "A_16 = B_16 + C_16",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_17": {
     "id": "em_eq_17",
@@ -1194,7 +1231,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_17 = B_17 + C_17"
+    "latex": "A_17 = B_17 + C_17",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_18": {
     "id": "em_eq_18",
@@ -1227,7 +1265,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_18 = B_18 + C_18"
+    "latex": "A_18 = B_18 + C_18",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_19": {
     "id": "em_eq_19",
@@ -1260,7 +1299,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_19 = B_19 + C_19"
+    "latex": "A_19 = B_19 + C_19",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_20": {
     "id": "em_eq_20",
@@ -1293,7 +1333,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_20 = B_20 + C_20"
+    "latex": "A_20 = B_20 + C_20",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_21": {
     "id": "em_eq_21",
@@ -1326,7 +1367,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_21 = B_21 + C_21"
+    "latex": "A_21 = B_21 + C_21",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_22": {
     "id": "em_eq_22",
@@ -1359,7 +1401,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_22 = B_22 + C_22"
+    "latex": "A_22 = B_22 + C_22",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_23": {
     "id": "em_eq_23",
@@ -1392,7 +1435,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_23 = B_23 + C_23"
+    "latex": "A_23 = B_23 + C_23",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_24": {
     "id": "em_eq_24",
@@ -1425,7 +1469,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_24 = B_24 + C_24"
+    "latex": "A_24 = B_24 + C_24",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_25": {
     "id": "em_eq_25",
@@ -1458,7 +1503,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_25 = B_25 + C_25"
+    "latex": "A_25 = B_25 + C_25",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_26": {
     "id": "em_eq_26",
@@ -1491,7 +1537,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_26 = B_26 + C_26"
+    "latex": "A_26 = B_26 + C_26",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_27": {
     "id": "em_eq_27",
@@ -1524,7 +1571,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_27 = B_27 + C_27"
+    "latex": "A_27 = B_27 + C_27",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_28": {
     "id": "em_eq_28",
@@ -1557,7 +1605,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_28 = B_28 + C_28"
+    "latex": "A_28 = B_28 + C_28",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_29": {
     "id": "em_eq_29",
@@ -1590,7 +1639,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_29 = B_29 + C_29"
+    "latex": "A_29 = B_29 + C_29",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_30": {
     "id": "em_eq_30",
@@ -1623,7 +1673,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_30 = B_30 + C_30"
+    "latex": "A_30 = B_30 + C_30",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_31": {
     "id": "em_eq_31",
@@ -1656,7 +1707,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_31 = B_31 + C_31"
+    "latex": "A_31 = B_31 + C_31",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_32": {
     "id": "em_eq_32",
@@ -1689,7 +1741,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_32 = B_32 + C_32"
+    "latex": "A_32 = B_32 + C_32",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_33": {
     "id": "em_eq_33",
@@ -1722,7 +1775,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_33 = B_33 + C_33"
+    "latex": "A_33 = B_33 + C_33",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_34": {
     "id": "em_eq_34",
@@ -1755,7 +1809,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_34 = B_34 + C_34"
+    "latex": "A_34 = B_34 + C_34",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_35": {
     "id": "em_eq_35",
@@ -1788,7 +1843,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_35 = B_35 + C_35"
+    "latex": "A_35 = B_35 + C_35",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_36": {
     "id": "em_eq_36",
@@ -1821,7 +1877,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_36 = B_36 + C_36"
+    "latex": "A_36 = B_36 + C_36",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_37": {
     "id": "em_eq_37",
@@ -1854,7 +1911,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_37 = B_37 + C_37"
+    "latex": "A_37 = B_37 + C_37",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_38": {
     "id": "em_eq_38",
@@ -1887,7 +1945,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_38 = B_38 + C_38"
+    "latex": "A_38 = B_38 + C_38",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_39": {
     "id": "em_eq_39",
@@ -1920,7 +1979,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_39 = B_39 + C_39"
+    "latex": "A_39 = B_39 + C_39",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_40": {
     "id": "em_eq_40",
@@ -1953,7 +2013,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_40 = B_40 + C_40"
+    "latex": "A_40 = B_40 + C_40",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_41": {
     "id": "em_eq_41",
@@ -1986,7 +2047,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_41 = B_41 + C_41"
+    "latex": "A_41 = B_41 + C_41",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_42": {
     "id": "em_eq_42",
@@ -2019,7 +2081,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_42 = B_42 + C_42"
+    "latex": "A_42 = B_42 + C_42",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_43": {
     "id": "em_eq_43",
@@ -2052,7 +2115,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_43 = B_43 + C_43"
+    "latex": "A_43 = B_43 + C_43",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_44": {
     "id": "em_eq_44",
@@ -2085,7 +2149,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_44 = B_44 + C_44"
+    "latex": "A_44 = B_44 + C_44",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_45": {
     "id": "em_eq_45",
@@ -2118,7 +2183,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_45 = B_45 + C_45"
+    "latex": "A_45 = B_45 + C_45",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_46": {
     "id": "em_eq_46",
@@ -2151,7 +2217,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_46 = B_46 + C_46"
+    "latex": "A_46 = B_46 + C_46",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_47": {
     "id": "em_eq_47",
@@ -2184,7 +2251,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_47 = B_47 + C_47"
+    "latex": "A_47 = B_47 + C_47",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_48": {
     "id": "em_eq_48",
@@ -2217,7 +2285,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_48 = B_48 + C_48"
+    "latex": "A_48 = B_48 + C_48",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "em_eq_49": {
     "id": "em_eq_49",
@@ -2250,7 +2319,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Electromagnetism. Deducción estructural a partir de: ohms_law.",
     "derivation": null,
-    "latex": "A_49 = B_49 + C_49"
+    "latex": "A_49 = B_49 + C_49",
+    "description_en": "Computable equation in the Electromagnetism domain. Structural derivation from: ohms_law."
   },
   "newton.second_law": {
     "id": "newton.second_law",
@@ -2281,7 +2351,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Establece que la aceleración que experimenta un cuerpo es directamente proporcional a la fuerza neta resultante aplicada e inversamente proporcional a su masa inercial.",
     "derivation": null,
-    "latex": "F = m \\cdot a"
+    "latex": "F = m \\cdot a",
+    "description_en": "States that a body's acceleration is directly proportional to the net applied force and inversely proportional to its inertial mass."
   },
   "orbital.centripetal_acceleration": {
     "id": "orbital.centripetal_acceleration",
@@ -2312,7 +2383,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Componente normal de la aceleración dirigida hacia el centro de curvatura en trayectorias circulares de radio r a velocidad tangencial v.",
     "derivation": null,
-    "latex": "a = \\frac{v^2}{r}"
+    "latex": "a = \\frac{v^2}{r}",
+    "description_en": "Normal component of acceleration directed toward the center of curvature along a circular path of radius r at tangential speed v."
   },
   "orbital.centripetal_force": {
     "id": "orbital.centripetal_force",
@@ -2348,7 +2420,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Fuerza resultante requerida para mantener una masa m en órbita circular uniforme de radio r con velocidad tangencial v.",
     "derivation": null,
-    "latex": "F = \\frac{m v^2}{r}"
+    "latex": "F = \\frac{m v^2}{r}",
+    "description_en": "Net radial force required to keep a mass m in uniform circular motion of radius r at tangential speed v."
   },
   "gravitation.universal": {
     "id": "gravitation.universal",
@@ -2387,7 +2460,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Atracción gravitatoria mutua entre dos masas puntuales M y m separadas por una distancia r en el espacio tridimensional.",
     "derivation": null,
-    "latex": "F = G \\frac{M m}{r^2}"
+    "latex": "F = G \\frac{M m}{r^2}",
+    "description_en": "Mutual gravitational attraction between two point masses M and m separated by a distance r."
   },
   "orbital.circular_velocity": {
     "id": "orbital.circular_velocity",
@@ -2423,7 +2497,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Velocidad tangencial requerida por un satélite o cuerpo orbitante para mantener una órbita circular estable alrededor de una masa central M.",
     "derivation": null,
-    "latex": "v = \\sqrt{\\frac{G M}{r}}"
+    "latex": "v = \\sqrt{\\frac{G M}{r}}",
+    "description_en": "Tangential speed required by an orbiting body to maintain a circular orbit of radius r around a central mass M."
   },
   "orbital.kepler_third": {
     "id": "orbital.kepler_third",
@@ -2458,7 +2533,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Relación fundamental entre el período orbital T y el radio de la órbita r alrededor de un cuerpo central de masa M.",
     "derivation": null,
-    "latex": "T = 2\\pi \\sqrt{\\frac{r^3}{G M}}"
+    "latex": "T = 2\\pi \\sqrt{\\frac{r^3}{G M}}",
+    "description_en": "Fundamental relation between orbital period T and circular orbit radius r around a central mass M."
   },
   "pendulum.period": {
     "id": "pendulum.period",
@@ -2490,7 +2566,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Período de oscilación armónica de una masa puntual suspendida por una cuerda inextensible de longitud L en presencia de gravedad g, bajo pequeñas oscilaciones.",
     "derivation": null,
-    "latex": "T = 2\\pi \\sqrt{\\frac{L}{g}}"
+    "latex": "T = 2\\pi \\sqrt{\\frac{L}{g}}",
+    "description_en": "Harmonic oscillation period of a point mass suspended by an inextensible string of length L under gravity g in the small-angle regime."
   },
   "mass_energy_equivalence": {
     "id": "mass_energy_equivalence",
@@ -2521,7 +2598,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Principio fundamental de la relatividad especial que postula que la masa en reposo de un cuerpo equivale intrínsecamente a una reserva de energía de magnitud m c².",
     "derivation": null,
-    "latex": "E = m \\cdot c^2"
+    "latex": "E = m \\cdot c^2",
+    "description_en": "Principle of special relativity stating that the rest mass m of a body corresponds to a rest energy E = m c²."
   },
   "lorentz_factor_def": {
     "id": "lorentz_factor_def",
@@ -2552,7 +2630,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Factor de escala cinemático que cuantifica la dilatación temporal, la contracción de longitud y el incremento de masa relativista a velocidad v respecto a la velocidad de la luz c.",
     "derivation": null,
-    "latex": "\\gamma = \\frac{1}{\\sqrt{1 - \\frac{v^2}{c^2}}}"
+    "latex": "\\gamma = \\frac{1}{\\sqrt{1 - \\frac{v^2}{c^2}}}",
+    "description_en": "Kinematic scaling factor quantifying time dilation, length contraction, and relativistic momentum at speed v relative to the speed of light c."
   },
   "relativity_eq_2": {
     "id": "relativity_eq_2",
@@ -2585,7 +2664,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_2 = m_2  \\cdot  c^2"
+    "latex": "E_2 = m_2  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_3": {
     "id": "relativity_eq_3",
@@ -2618,7 +2698,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_3 = m_3  \\cdot  c^2"
+    "latex": "E_3 = m_3  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_4": {
     "id": "relativity_eq_4",
@@ -2651,7 +2732,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_4 = m_4  \\cdot  c^2"
+    "latex": "E_4 = m_4  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_5": {
     "id": "relativity_eq_5",
@@ -2684,7 +2766,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_5 = m_5  \\cdot  c^2"
+    "latex": "E_5 = m_5  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_6": {
     "id": "relativity_eq_6",
@@ -2717,7 +2800,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_6 = m_6  \\cdot  c^2"
+    "latex": "E_6 = m_6  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_7": {
     "id": "relativity_eq_7",
@@ -2750,7 +2834,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_7 = m_7  \\cdot  c^2"
+    "latex": "E_7 = m_7  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_8": {
     "id": "relativity_eq_8",
@@ -2783,7 +2868,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_8 = m_8  \\cdot  c^2"
+    "latex": "E_8 = m_8  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_9": {
     "id": "relativity_eq_9",
@@ -2816,7 +2902,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_9 = m_9  \\cdot  c^2"
+    "latex": "E_9 = m_9  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_10": {
     "id": "relativity_eq_10",
@@ -2849,7 +2936,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_10 = m_10  \\cdot  c^2"
+    "latex": "E_10 = m_10  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_11": {
     "id": "relativity_eq_11",
@@ -2882,7 +2970,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_11 = m_11  \\cdot  c^2"
+    "latex": "E_11 = m_11  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_12": {
     "id": "relativity_eq_12",
@@ -2915,7 +3004,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_12 = m_12  \\cdot  c^2"
+    "latex": "E_12 = m_12  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_13": {
     "id": "relativity_eq_13",
@@ -2948,7 +3038,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_13 = m_13  \\cdot  c^2"
+    "latex": "E_13 = m_13  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_14": {
     "id": "relativity_eq_14",
@@ -2981,7 +3072,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_14 = m_14  \\cdot  c^2"
+    "latex": "E_14 = m_14  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_15": {
     "id": "relativity_eq_15",
@@ -3014,7 +3106,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_15 = m_15  \\cdot  c^2"
+    "latex": "E_15 = m_15  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_16": {
     "id": "relativity_eq_16",
@@ -3047,7 +3140,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_16 = m_16  \\cdot  c^2"
+    "latex": "E_16 = m_16  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_17": {
     "id": "relativity_eq_17",
@@ -3080,7 +3174,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_17 = m_17  \\cdot  c^2"
+    "latex": "E_17 = m_17  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_18": {
     "id": "relativity_eq_18",
@@ -3113,7 +3208,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_18 = m_18  \\cdot  c^2"
+    "latex": "E_18 = m_18  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_19": {
     "id": "relativity_eq_19",
@@ -3146,7 +3242,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_19 = m_19  \\cdot  c^2"
+    "latex": "E_19 = m_19  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_20": {
     "id": "relativity_eq_20",
@@ -3179,7 +3276,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_20 = m_20  \\cdot  c^2"
+    "latex": "E_20 = m_20  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_21": {
     "id": "relativity_eq_21",
@@ -3212,7 +3310,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_21 = m_21  \\cdot  c^2"
+    "latex": "E_21 = m_21  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_22": {
     "id": "relativity_eq_22",
@@ -3245,7 +3344,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_22 = m_22  \\cdot  c^2"
+    "latex": "E_22 = m_22  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_23": {
     "id": "relativity_eq_23",
@@ -3278,7 +3378,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_23 = m_23  \\cdot  c^2"
+    "latex": "E_23 = m_23  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_24": {
     "id": "relativity_eq_24",
@@ -3311,7 +3412,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_24 = m_24  \\cdot  c^2"
+    "latex": "E_24 = m_24  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_25": {
     "id": "relativity_eq_25",
@@ -3344,7 +3446,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_25 = m_25  \\cdot  c^2"
+    "latex": "E_25 = m_25  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_26": {
     "id": "relativity_eq_26",
@@ -3377,7 +3480,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_26 = m_26  \\cdot  c^2"
+    "latex": "E_26 = m_26  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_27": {
     "id": "relativity_eq_27",
@@ -3410,7 +3514,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_27 = m_27  \\cdot  c^2"
+    "latex": "E_27 = m_27  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_28": {
     "id": "relativity_eq_28",
@@ -3443,7 +3548,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_28 = m_28  \\cdot  c^2"
+    "latex": "E_28 = m_28  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "relativity_eq_29": {
     "id": "relativity_eq_29",
@@ -3476,7 +3582,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Relativity. Deducción estructural a partir de: mass_energy_equivalence.",
     "derivation": null,
-    "latex": "E_29 = m_29  \\cdot  c^2"
+    "latex": "E_29 = m_29  \\cdot  c^2",
+    "description_en": "Computable equation in the Relativity domain. Structural derivation from: mass_energy_equivalence."
   },
   "ideal_gas_law": {
     "id": "ideal_gas_law",
@@ -3515,7 +3622,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación de estado clásica que vincula la presión absoluta P, el volumen ocupado V, la cantidad de moles n y la temperatura absoluta T mediante la constante universal de los gases R.",
     "derivation": null,
-    "latex": "P \\cdot V = n \\cdot R \\cdot T"
+    "latex": "P \\cdot V = n \\cdot R \\cdot T",
+    "description_en": "Classical equation of state relating absolute pressure P, volume V, amount of substance n, and absolute temperature T via the universal gas constant R."
   },
   "first_law": {
     "id": "first_law",
@@ -3544,7 +3652,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Principio de conservación de la energía para sistemas cerrados: la variación de energía interna ΔU es la diferencia entre el calor neto absorbido Q y el trabajo realizado W.",
     "derivation": null,
-    "latex": "\\Delta U = Q - W"
+    "latex": "\\Delta U = Q - W",
+    "description_en": "Energy conservation for closed systems: the change in internal energy ΔU equals net heat absorbed Q minus work done W."
   },
   "enthalpy_def": {
     "id": "enthalpy_def",
@@ -3577,7 +3686,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Potencial termodinámico que cuantifica la energía total del sistema incluyendo la energía interna U y el trabajo de flujo necesario para desplazar su entorno P·V.",
     "derivation": null,
-    "latex": "H = U + P \\cdot V"
+    "latex": "H = U + P \\cdot V",
+    "description_en": "Thermodynamic potential defined as internal energy U plus flow work P·V."
   },
   "gibbs_def": {
     "id": "gibbs_def",
@@ -3612,7 +3722,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Potencial termodinámico que predice la espontaneidad y equilibrio de reacciones y transformaciones físicas a presión y temperatura constantes.",
     "derivation": null,
-    "latex": "G = H - T \\cdot S"
+    "latex": "G = H - T \\cdot S",
+    "description_en": "Thermodynamic potential characterizing spontaneity and equilibrium at constant pressure and temperature."
   },
   "helmholtz_def": {
     "id": "helmholtz_def",
@@ -3645,7 +3756,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Potencial termodinámico que mide el trabajo útil máximo obtenible de un sistema termodinámico cerrado a temperatura y volumen constantes.",
     "derivation": null,
-    "latex": "A = U - T \\cdot S"
+    "latex": "A = U - T \\cdot S",
+    "description_en": "Thermodynamic potential measuring the maximum useful work obtainable from a closed system at constant temperature and volume."
   },
   "thermo_eq_5": {
     "id": "thermo_eq_5",
@@ -3678,7 +3790,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_5 = Y_5  \\cdot  Z_5"
+    "latex": "X_5 = Y_5  \\cdot  Z_5",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_6": {
     "id": "thermo_eq_6",
@@ -3711,7 +3824,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_6 = Y_6  \\cdot  Z_6"
+    "latex": "X_6 = Y_6  \\cdot  Z_6",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_7": {
     "id": "thermo_eq_7",
@@ -3744,7 +3858,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_7 = Y_7  \\cdot  Z_7"
+    "latex": "X_7 = Y_7  \\cdot  Z_7",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_8": {
     "id": "thermo_eq_8",
@@ -3777,7 +3892,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_8 = Y_8  \\cdot  Z_8"
+    "latex": "X_8 = Y_8  \\cdot  Z_8",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_9": {
     "id": "thermo_eq_9",
@@ -3810,7 +3926,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_9 = Y_9  \\cdot  Z_9"
+    "latex": "X_9 = Y_9  \\cdot  Z_9",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_10": {
     "id": "thermo_eq_10",
@@ -3843,7 +3960,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_10 = Y_10  \\cdot  Z_10"
+    "latex": "X_10 = Y_10  \\cdot  Z_10",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_11": {
     "id": "thermo_eq_11",
@@ -3876,7 +3994,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_11 = Y_11  \\cdot  Z_11"
+    "latex": "X_11 = Y_11  \\cdot  Z_11",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_12": {
     "id": "thermo_eq_12",
@@ -3909,7 +4028,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_12 = Y_12  \\cdot  Z_12"
+    "latex": "X_12 = Y_12  \\cdot  Z_12",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_13": {
     "id": "thermo_eq_13",
@@ -3942,7 +4062,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_13 = Y_13  \\cdot  Z_13"
+    "latex": "X_13 = Y_13  \\cdot  Z_13",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_14": {
     "id": "thermo_eq_14",
@@ -3975,7 +4096,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_14 = Y_14  \\cdot  Z_14"
+    "latex": "X_14 = Y_14  \\cdot  Z_14",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_15": {
     "id": "thermo_eq_15",
@@ -4008,7 +4130,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_15 = Y_15  \\cdot  Z_15"
+    "latex": "X_15 = Y_15  \\cdot  Z_15",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_16": {
     "id": "thermo_eq_16",
@@ -4041,7 +4164,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_16 = Y_16  \\cdot  Z_16"
+    "latex": "X_16 = Y_16  \\cdot  Z_16",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_17": {
     "id": "thermo_eq_17",
@@ -4074,7 +4198,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_17 = Y_17  \\cdot  Z_17"
+    "latex": "X_17 = Y_17  \\cdot  Z_17",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_18": {
     "id": "thermo_eq_18",
@@ -4107,7 +4232,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_18 = Y_18  \\cdot  Z_18"
+    "latex": "X_18 = Y_18  \\cdot  Z_18",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_19": {
     "id": "thermo_eq_19",
@@ -4140,7 +4266,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_19 = Y_19  \\cdot  Z_19"
+    "latex": "X_19 = Y_19  \\cdot  Z_19",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_20": {
     "id": "thermo_eq_20",
@@ -4173,7 +4300,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_20 = Y_20  \\cdot  Z_20"
+    "latex": "X_20 = Y_20  \\cdot  Z_20",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_21": {
     "id": "thermo_eq_21",
@@ -4206,7 +4334,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_21 = Y_21  \\cdot  Z_21"
+    "latex": "X_21 = Y_21  \\cdot  Z_21",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_22": {
     "id": "thermo_eq_22",
@@ -4239,7 +4368,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_22 = Y_22  \\cdot  Z_22"
+    "latex": "X_22 = Y_22  \\cdot  Z_22",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_23": {
     "id": "thermo_eq_23",
@@ -4272,7 +4402,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_23 = Y_23  \\cdot  Z_23"
+    "latex": "X_23 = Y_23  \\cdot  Z_23",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_24": {
     "id": "thermo_eq_24",
@@ -4305,7 +4436,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_24 = Y_24  \\cdot  Z_24"
+    "latex": "X_24 = Y_24  \\cdot  Z_24",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_25": {
     "id": "thermo_eq_25",
@@ -4338,7 +4470,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_25 = Y_25  \\cdot  Z_25"
+    "latex": "X_25 = Y_25  \\cdot  Z_25",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_26": {
     "id": "thermo_eq_26",
@@ -4371,7 +4504,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_26 = Y_26  \\cdot  Z_26"
+    "latex": "X_26 = Y_26  \\cdot  Z_26",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_27": {
     "id": "thermo_eq_27",
@@ -4404,7 +4538,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_27 = Y_27  \\cdot  Z_27"
+    "latex": "X_27 = Y_27  \\cdot  Z_27",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_28": {
     "id": "thermo_eq_28",
@@ -4437,7 +4572,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_28 = Y_28  \\cdot  Z_28"
+    "latex": "X_28 = Y_28  \\cdot  Z_28",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_29": {
     "id": "thermo_eq_29",
@@ -4470,7 +4606,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_29 = Y_29  \\cdot  Z_29"
+    "latex": "X_29 = Y_29  \\cdot  Z_29",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_30": {
     "id": "thermo_eq_30",
@@ -4503,7 +4640,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_30 = Y_30  \\cdot  Z_30"
+    "latex": "X_30 = Y_30  \\cdot  Z_30",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_31": {
     "id": "thermo_eq_31",
@@ -4536,7 +4674,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_31 = Y_31  \\cdot  Z_31"
+    "latex": "X_31 = Y_31  \\cdot  Z_31",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_32": {
     "id": "thermo_eq_32",
@@ -4569,7 +4708,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_32 = Y_32  \\cdot  Z_32"
+    "latex": "X_32 = Y_32  \\cdot  Z_32",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_33": {
     "id": "thermo_eq_33",
@@ -4602,7 +4742,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_33 = Y_33  \\cdot  Z_33"
+    "latex": "X_33 = Y_33  \\cdot  Z_33",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_34": {
     "id": "thermo_eq_34",
@@ -4635,7 +4776,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_34 = Y_34  \\cdot  Z_34"
+    "latex": "X_34 = Y_34  \\cdot  Z_34",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_35": {
     "id": "thermo_eq_35",
@@ -4668,7 +4810,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_35 = Y_35  \\cdot  Z_35"
+    "latex": "X_35 = Y_35  \\cdot  Z_35",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_36": {
     "id": "thermo_eq_36",
@@ -4701,7 +4844,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_36 = Y_36  \\cdot  Z_36"
+    "latex": "X_36 = Y_36  \\cdot  Z_36",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_37": {
     "id": "thermo_eq_37",
@@ -4734,7 +4878,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_37 = Y_37  \\cdot  Z_37"
+    "latex": "X_37 = Y_37  \\cdot  Z_37",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_38": {
     "id": "thermo_eq_38",
@@ -4767,7 +4912,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_38 = Y_38  \\cdot  Z_38"
+    "latex": "X_38 = Y_38  \\cdot  Z_38",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_39": {
     "id": "thermo_eq_39",
@@ -4800,7 +4946,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_39 = Y_39  \\cdot  Z_39"
+    "latex": "X_39 = Y_39  \\cdot  Z_39",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_40": {
     "id": "thermo_eq_40",
@@ -4833,7 +4980,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_40 = Y_40  \\cdot  Z_40"
+    "latex": "X_40 = Y_40  \\cdot  Z_40",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_41": {
     "id": "thermo_eq_41",
@@ -4866,7 +5014,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_41 = Y_41  \\cdot  Z_41"
+    "latex": "X_41 = Y_41  \\cdot  Z_41",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_42": {
     "id": "thermo_eq_42",
@@ -4899,7 +5048,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_42 = Y_42  \\cdot  Z_42"
+    "latex": "X_42 = Y_42  \\cdot  Z_42",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_43": {
     "id": "thermo_eq_43",
@@ -4932,7 +5082,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_43 = Y_43  \\cdot  Z_43"
+    "latex": "X_43 = Y_43  \\cdot  Z_43",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_44": {
     "id": "thermo_eq_44",
@@ -4965,7 +5116,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_44 = Y_44  \\cdot  Z_44"
+    "latex": "X_44 = Y_44  \\cdot  Z_44",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_45": {
     "id": "thermo_eq_45",
@@ -4998,7 +5150,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_45 = Y_45  \\cdot  Z_45"
+    "latex": "X_45 = Y_45  \\cdot  Z_45",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_46": {
     "id": "thermo_eq_46",
@@ -5031,7 +5184,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_46 = Y_46  \\cdot  Z_46"
+    "latex": "X_46 = Y_46  \\cdot  Z_46",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_47": {
     "id": "thermo_eq_47",
@@ -5064,7 +5218,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_47 = Y_47  \\cdot  Z_47"
+    "latex": "X_47 = Y_47  \\cdot  Z_47",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_48": {
     "id": "thermo_eq_48",
@@ -5097,7 +5252,8 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_48 = Y_48  \\cdot  Z_48"
+    "latex": "X_48 = Y_48  \\cdot  Z_48",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   },
   "thermo_eq_49": {
     "id": "thermo_eq_49",
@@ -5130,15 +5286,18 @@ window.PHYSICS_DATA = {
     "references": [],
     "description": "Ecuación computable del dominio Thermodynamics. Deducción estructural a partir de: ideal_gas_law.",
     "derivation": null,
-    "latex": "X_49 = Y_49  \\cdot  Z_49"
+    "latex": "X_49 = Y_49  \\cdot  Z_49",
+    "description_en": "Computable equation in the Thermodynamics domain. Structural derivation from: ideal_gas_law."
   }
 },
   presets: [
   {
     "id": "preset_centripetal",
     "title": "Fuerza Centrípeta en Dinámica Rotacional",
+    "title_en": "Centripetal Force in Rotational Dynamics",
     "domain": "Mechanics",
     "description": "Deduce la fuerza centrípeta F necesaria para mantener una masa en trayectoria circular a partir de su masa, radio y velocidad angular/tangencial.",
+    "description_en": "Computes the centripetal force F required to keep a mass on a circular path from its mass, radius, and tangential speed.",
     "knownQuantities": [
       "mass",
       "velocity",
@@ -5151,13 +5310,16 @@ window.PHYSICS_DATA = {
       "r": 50.0
     },
     "targetFormula": "F = \\frac{m \\cdot v^2}{r}",
-    "explanation": "La aceleración normal a = v²/r multiplicada por la masa inercial según la Segunda Ley de Newton resulta en la fuerza centrípeta requerida."
+    "explanation": "La aceleración normal a = v²/r multiplicada por la masa inercial según la Segunda Ley de Newton resulta en la fuerza centrípeta requerida.",
+    "explanation_en": "The normal acceleration a = v²/r multiplied by inertial mass via Newton's Second Law yields the required centripetal force."
   },
   {
     "id": "preset_orbital_kepler",
     "title": "Velocidad Orbital y Período Kepleriano",
+    "title_en": "Orbital Velocity and Keplerian Period",
     "domain": "Mechanics",
     "description": "Calcula la velocidad orbital y el período de rotación de un satélite alrededor de un cuerpo masivo combinando la gravitación newtoniana con la fuerza centrípeta.",
+    "description_en": "Computes the orbital speed and period of a satellite around a massive body by combining universal gravitation with centripetal force.",
     "knownQuantities": [
       "mass",
       "radius"
@@ -5168,13 +5330,16 @@ window.PHYSICS_DATA = {
       "r": 6778000.0
     },
     "targetFormula": "T = 2\\pi \\sqrt{\\frac{r^3}{G \\cdot M}}",
-    "explanation": "Al igualar la fuerza gravitatoria universal F = G·M·m/r² con la fuerza centrípeta m·v²/r, se deduce la velocidad orbital v = √(G·M/r) y de allí el período de Kepler T."
+    "explanation": "Al igualar la fuerza gravitatoria universal F = G·M·m/r² con la fuerza centrípeta m·v²/r, se deduce la velocidad orbital v = √(G·M/r) y de allí el período de Kepler T.",
+    "explanation_en": "Equating universal gravitation F = G·M·m/r² with centripetal force m·v²/r yields orbital speed v = √(G·M/r) and Kepler's period T."
   },
   {
     "id": "preset_pendulum",
     "title": "Período del Péndulo Simple de Oscilación",
+    "title_en": "Simple Pendulum Oscillation Period",
     "domain": "Mechanics",
     "description": "Calcula el período armónico fundamental de oscilación para un péndulo de longitud dada bajo la hipótesis de pequeñas oscilaciones.",
+    "description_en": "Computes the fundamental harmonic oscillation period for a pendulum of given length under the small-angle approximation.",
     "knownQuantities": [
       "length"
     ],
@@ -5183,13 +5348,16 @@ window.PHYSICS_DATA = {
       "L": 1.0
     },
     "targetFormula": "T = 2\\pi \\sqrt{\\frac{L}{g}}",
-    "explanation": "Linealizando la ecuación diferencial del movimiento pendular para sen(θ) ≈ θ, el período depende exclusivamente de la longitud del péndulo y la aceleración de gravedad g."
+    "explanation": "Linealizando la ecuación diferencial del movimiento pendular para sen(θ) ≈ θ, el período depende exclusivamente de la longitud del péndulo y la aceleración de gravedad g.",
+    "explanation_en": "Linearizing the pendulum differential equation with sin(θ) ≈ θ makes the period depend only on string length L and standard gravity g."
   },
   {
     "id": "preset_ideal_gas",
     "title": "Presión Termodinámica en Gas Ideal",
+    "title_en": "Thermodynamic Pressure in an Ideal Gas",
     "domain": "Thermodynamics",
     "description": "Calcula la presión estática desarrollada por n moles de un gas ideal confinado en un volumen V a una temperatura termodinámica T.",
+    "description_en": "Computes the static pressure exerted by n moles of an ideal gas confined in volume V at absolute temperature T.",
     "knownQuantities": [
       "moles",
       "temperature",
@@ -5202,13 +5370,16 @@ window.PHYSICS_DATA = {
       "V": 0.05
     },
     "targetFormula": "P = \\frac{n \\cdot R \\cdot T}{V}",
-    "explanation": "A partir de la ecuación fundamental P·V = n·R·T con la constante universal de los gases R = 8.31446 J/(mol·K)."
+    "explanation": "A partir de la ecuación fundamental P·V = n·R·T con la constante universal de los gases R = 8.31446 J/(mol·K).",
+    "explanation_en": "Directly from P·V = n·R·T using the universal gas constant R = 8.31446 J/(mol·K)."
   },
   {
     "id": "preset_lorentz_time",
     "title": "Dilatación Temporal y Factor de Lorentz (γ)",
+    "title_en": "Time Dilation and Lorentz Factor (γ)",
     "domain": "Relativity",
     "description": "Calcula el factor de escala relativista γ y el tiempo medido por un observador externo para un fenómeno de duración propia dada a velocidades relativistas.",
+    "description_en": "Computes the relativistic Lorentz scaling factor γ for motion at a given fraction of the speed of light.",
     "knownQuantities": [
       "velocity"
     ],
@@ -5217,13 +5388,16 @@ window.PHYSICS_DATA = {
       "v": 240000000.0
     },
     "targetFormula": "\\gamma = \\frac{1}{\\sqrt{1 - \\frac{v^2}{c^2}}}",
-    "explanation": "A velocidades cercanas a la velocidad de la luz c, el intervalo de tiempo transcurrido para un observador exterior se dilata por el factor γ = 1/√(1 - v²/c²)."
+    "explanation": "A velocidades cercanas a la velocidad de la luz c, el intervalo de tiempo transcurrido para un observador exterior se dilata por el factor γ = 1/√(1 - v²/c²).",
+    "explanation_en": "At speeds approaching the speed of light c, proper time intervals dilate for an external observer by the factor γ = 1/√(1 - v²/c²)."
   },
   {
     "id": "preset_einstein_energy",
     "title": "Equivalencia Masa-Energía en Reposo",
+    "title_en": "Rest Mass-Energy Equivalence",
     "domain": "Relativity",
     "description": "Calcula la liberación teórica total de energía liberada por aniquilación o defecto de masa según la ecuación más célebre de la física.",
+    "description_en": "Computes the total rest energy associated with a given mass defect or mass conversion via E = m·c².",
     "knownQuantities": [
       "mass"
     ],
@@ -5232,13 +5406,16 @@ window.PHYSICS_DATA = {
       "m": 0.001
     },
     "targetFormula": "E = m \\cdot c^2",
-    "explanation": "La conversión de 1 gramo de materia libera aproximadamente 8.98755 × 10¹³ Joules (~21.5 kilotones de TNT equivalente)."
+    "explanation": "La conversión de 1 gramo de materia libera aproximadamente 8.98755 × 10¹³ Joules (~21.5 kilotones de TNT equivalente).",
+    "explanation_en": "Converting 1 gram of matter corresponds to approximately 8.98755 × 10¹³ Joules (~21.5 kilotons of TNT equivalent)."
   },
   {
     "id": "preset_ohm_joule",
     "title": "Ley de Ohm y Potencia Disipada",
+    "title_en": "Ohm's Law and Voltage Drop",
     "domain": "Electromagnetism",
     "description": "Calcula la caída de tensión en bornes de un componente resistivo a partir de la corriente eléctrica inyectada y el valor de su resistencia.",
+    "description_en": "Computes the voltage drop across a resistive element from electric current I and electrical resistance R.",
     "knownQuantities": [
       "current",
       "resistance"
@@ -5249,13 +5426,16 @@ window.PHYSICS_DATA = {
       "R": 4.5
     },
     "targetFormula": "V = I \\cdot R",
-    "explanation": "La tensión eléctrica resultante es directamente proporcional a la intensidad de corriente multiplicada por la resistencia óhmica del conductor."
+    "explanation": "La tensión eléctrica resultante es directamente proporcional a la intensidad de corriente multiplicada por la resistencia óhmica del conductor.",
+    "explanation_en": "The resulting voltage drop is directly proportional to electric current times the ohmic resistance of the conductor."
   },
   {
     "id": "preset_gibbs_potential",
     "title": "Potencial Termodinámico: Energía Libre de Gibbs",
+    "title_en": "Thermodynamic Potential: Gibbs Free Energy",
     "domain": "Thermodynamics",
     "description": "Calcula la variación o valor absoluto de la energía libre de Gibbs G a partir de la entalpía H, la temperatura T y la entropía S.",
+    "description_en": "Computes Gibbs free energy G from enthalpy H, absolute temperature T, and entropy S.",
     "knownQuantities": [
       "enthalpy",
       "temperature",
@@ -5268,7 +5448,8 @@ window.PHYSICS_DATA = {
       "S": 400.0
     },
     "targetFormula": "G = H - T \\cdot S",
-    "explanation": "La energía libre de Gibbs cuantifica la energía química y termodinámica libre de un sistema a presión y temperatura constantes."
+    "explanation": "La energía libre de Gibbs cuantifica la energía química y termodinámica libre de un sistema a presión y temperatura constantes.",
+    "explanation_en": "Gibbs free energy quantifies the available thermodynamic energy of a system at constant pressure and temperature."
   }
 ]
 };

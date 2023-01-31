@@ -1,3 +1,8 @@
+"""Esquemas Pydantic del corpus de física (magnitudes, constantes, hipótesis y ecuaciones).
+
+Pydantic schemas for the physics corpus (quantities, constants, assumptions, and equations).
+"""
+
 from pydantic import BaseModel, Field
 from typing import List, Dict, Optional, Any
 
