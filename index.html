@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EQUATION EXPLORER - Grafo de Conocimiento Físico Computable</title>
+  <meta name="description" content="Grafo de conocimiento matemático y físico computable para la exploración topológica, deducción causal y resolución analítico-numérica de 137 ecuaciones de la física clásica y moderna.">
+
+  <!-- Estilos Visuales -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Fuentes Tipográficas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX para fórmulas matemáticas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Datos y Motores del Sistema -->
+  <script src="js/physics-data.js"></script>
+  <script src="js/graph-engine.js"></script>
+  <script src="js/solver.js"></script>
+  <script src="js/graph-renderer.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- Encabezado Principal y Barra de Navegación -->
+  <header class="main-header">
+    <div class="brand-group">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="3"/>
+          <circle cx="18" cy="18" r="3"/>
+          <circle cx="18" cy="6" r="3"/>
+          <circle cx="6" cy="18" r="3"/>
+          <path d="M6 9v6M9 6h6M15 18H9M18 9v6M8.5 8.5l7 7M8.5 15.5l7-7"/>
+        </svg>
+      </div>
+      <div>
+        <span class="brand-title">EQUATION EXPLORER</span>
+      </div>
+      <span class="brand-badge">v2.0.0</span>
+    </div>
+
+    <!-- Navegación por Pestañas -->
+    <nav class="nav-tabs">
+      <button class="nav-tab-btn active" data-tab="graph">
+        <span>🔭</span> Grafo Interactivo
+      </button>
+      <button class="nav-tab-btn" data-tab="solver">
+        <span>⚡</span> Laboratorio de Resolución
+      </button>
+      <button class="nav-tab-btn" data-tab="catalog">
+        <span>📚</span> Catálogo Enciclopédico
+      </button>
+      <button class="nav-tab-btn" data-tab="treatise">
+        <span>📜</span> Tratado Teórico
+      </button>
+      <button class="nav-tab-btn" data-tab="cli">
+        <span>💻</span> CLI & Suite Python
+      </button>
+    </nav>
+
+    <div class="header-links">
+      <a href="https://github.com/lorenhey/equation-explorer" target="_blank" rel="noopener noreferrer" class="github-link">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal de Pestañas -->
+  <main class="main-content">
+
+    <!-- ======================================================================
+         PESTAÑA 1: GRAFO INTERACTIVO DE CONOCIMIENTO
+         ====================================================================== -->
+    <section class="tab-panel active" id="tab-graph">
+      <div class="graph-canvas-container">
+        <canvas id="graph-canvas"></canvas>
+
+        <!-- Dock Superior Flotante -->
+        <div class="graph-dock">
+          <div class="dock-left">
+            <div class="domain-filters">
+              <button class="domain-pill active" data-domain="all">Todos (137 eq)</button>
+              <button class="domain-pill" data-domain="Mechanics">Mecánica</button>
+              <button class="domain-pill" data-domain="Thermodynamics">Termodinámica</button>
+              <button class="domain-pill" data-domain="Electromagnetism">Electromagnetismo</button>
+              <button class="domain-pill" data-domain="Relativity">Relatividad</button>
+            </div>
+            <div class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="text" id="graph-search" placeholder="Buscá magnitud, símbolo o ecuación...">
+            </div>
+          </div>
+
+          <div class="dock-right">
+            <button class="dock-btn" id="btn-center-graph" title="Ajustar y centrar grafo al visor">⛶ Centrar Vista</button>
+            <button class="dock-btn" id="btn-pause-physics">⏸ Pausar Física</button>
+            <button class="dock-btn" id="btn-clear-highlight">✕ Limpiar Resaltado</button>
+          </div>
+        </div>
+
+        <!-- Leyenda en el pie del grafo -->
+        <div class="graph-legend">
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #f59e0b;"></span>
+            <span>Mecánica Clásica</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #ef4444;"></span>
+            <span>Termodinámica</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #06b6d4;"></span>
+            <span>Electromagnetismo</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #a855f7;"></span>
+            <span>Relatividad Especial</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot" style="background: #10b981;"></span>
+            <span>Magnitud Física (Variable)</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-dot diamond" style="background: #eab308;"></span>
+            <span>Constante Universal</span>
+          </div>
+          <div class="legend-item">
+            <span style="color: #f59e0b;">---▶</span>
+            <span>Derivación Causal</span>
+          </div>
+        </div>
+
+        <!-- Cajón Lateral de Inspección de Nodos -->
+        <aside class="node-inspector" id="node-inspector">
+          <div class="inspector-header">
+            <h3>Detalle del Nodo Físico</h3>
+            <button class="btn-close" id="btn-close-inspector">&times;</button>
+          </div>
+          <div class="inspector-body" id="inspector-content">
+            <!-- Rellenado dinámicamente por JavaScript -->
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 2: MOTOR DE DERIVACIÓN Y RESOLUCIÓN PASO A PASO
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-solver">
+      <div class="solver-layout-grid">
+        <!-- Barra Lateral de Escenarios y Deducción Personalizada -->
+        <aside class="solver-sidebar">
+          <div class="panel-card">
+            <div class="panel-card-title">
+              <span>🎯</span> Escenarios de Ingeniería Preseteados
+            </div>
+            <div class="presets-container" id="presets-list">
+              <!-- Rellenado dinámicamente con los 8 presets -->
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-card-title">
+              <span>🔍</span> Deductor Causal Personalizado
+            </div>
+            <div class="custom-derivation-box">
+              <label style="font-size: 0.75rem; color: var(--text-dim);">1. Seleccioná magnitudes conocidas:</label>
+              <div class="chips-list" id="knowns-chips">
+                <!-- Rellenado dinámicamente con checkboxes de magnitudes -->
+              </div>
+
+              <label style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.5rem;">2. Magnitud objetivo a calcular:</label>
+              <select class="form-select" id="target-quantity-select">
+                <!-- Rellenado dinámicamente -->
+              </select>
+
+              <div id="custom-derivation-output" style="margin-top: 0.5rem;">
+                <!-- Salida del camino de deducción encontrado -->
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Área Principal de Resolución Numérica y Simbólica (Workbench) -->
+        <div class="solver-main-area" id="solver-workbench">
+          <!-- Renderizado dinámicamente por app.js con fórmulas KaTeX y sliders -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 3: CATÁLOGO ENCICLOPÉDICO DE ECUACIONES Y MAGNITUDES
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-catalog">
+      <div class="catalog-header-bar">
+        <div class="catalog-filter-tabs" id="catalog-filter-tabs">
+          <button class="catalog-tab-btn active" data-catalog-section="equations">Ecuaciones (137)</button>
+          <button class="catalog-tab-btn" data-catalog-section="quantities">Magnitudes Físicas (30)</button>
+          <button class="catalog-tab-btn" data-catalog-section="constants">Constantes Universales (8)</button>
+        </div>
+
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="text" id="catalog-search" placeholder="Filtrar por nombre, id o fórmula...">
+        </div>
+      </div>
+
+      <!-- Sección Ecuaciones -->
+      <div class="catalog-section active" id="catalog-sec-equations">
+        <div class="catalog-grid" id="catalog-equations-grid">
+          <!-- Rellenado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Sección Magnitudes Físicas -->
+      <div class="catalog-section" id="catalog-sec-quantities">
+        <div class="data-table-container">
+          <table class="data-table" id="table-quantities">
+            <thead>
+              <tr>
+                <th>Identificador</th>
+                <th>Magnitud Física</th>
+                <th>Símbolo</th>
+                <th>Fórmula Dimensional</th>
+                <th>Unidad SI Base</th>
+                <th>Naturaleza</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rellenado dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sección Constantes Universales -->
+      <div class="catalog-section" id="catalog-sec-constants">
+        <div class="data-table-container">
+          <table class="data-table" id="table-constants">
+            <thead>
+              <tr>
+                <th>Identificador</th>
+                <th>Constante Física</th>
+                <th>Símbolo</th>
+                <th>Valor Numérico Exacto/CODATA</th>
+                <th>Unidades SI</th>
+                <th>Fuente / Recomendación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Rellenado dinámicamente -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 4: TRATADO TEÓRICO: GRAFOS DE CONOCIMIENTO EN FÍSICA
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-treatise">
+      <article class="treatise-document">
+        <h1 class="treatise-title">Tratado Teórico: Grafos de Conocimiento Físico y Deducción Simbólica Automática</h1>
+        <div class="treatise-meta">
+          <span>Autor: Loren Hey (Boxmark Leather Argentina S.A. / Portfolio)</span> &bull; 
+          <span>Sistema Internacional de Unidades (SI)</span> &bull; 
+          <span>Especialidad: Mecánica Computacional y Grafos de Conocimiento</span>
+        </div>
+
+        <section class="treatise-section">
+          <h2 class="treatise-h2">1. Introducción y Planteo del Problema</h2>
+          <p class="treatise-p">
+            En la física matemática e ingeniería contemporánea, los modelos teóricos suelen presentarse como colecciones fragmentadas de expresiones algebraicas y diferenciales. Cuando vos te enfrentás a un problema de ingeniería multidisciplinario —donde interactúan la cinemática de cuerpos rígidos, la transferencia de calor, los potenciales termodinámicos y las fuerzas electromagnéticas—, la vinculación entre magnitudes no es lineal: conforma una <strong>red hipergráfica causal</strong>.
+          </p>
+          <p class="treatise-p">
+            <strong>Equation Explorer</strong> formaliza este cuerpo de conocimiento como un <em>Grafo de Conocimiento Computable</em> (\(\mathcal{KG}\)). Cada ecuación matemática deja de ser una cadena de texto inerte y se convierte en un operador algebraico que enlaza variables físicas, verifica la consistencia de unidades según el análisis dimensional de Buckingham, y permite trazar algoritmos automáticos de deducción causal hacia adelante (<em>forward chaining</em>) y hacia atrás (<em>backward chaining</em>).
+          </p>
+        </section>
+
+        <section class="treatise-section">
+          <h2 class="treatise-h2">2. Formalización Topológica: El Grafo Bipartito Causal</h2>
+          <p class="treatise-p">
+            Estructuralmente, el universo de la física computable puede modelarse como un grafo mixto \(\mathcal{G} = (\mathcal{V}, \mathcal{E})\), donde el conjunto de vértices \(\mathcal{V}\) está particionado en cuatro clases mutuamente disjuntas:
+          </p>
+          <div class="math-theorem-box">
+            <div class="math-theorem-title">Definición 1: Partición del Espacio de Nodos</div>
+            $$\mathcal{V} = \mathcal{V}_E \cup \mathcal{V}_Q \cup \mathcal{V}_C \cup \mathcal{V}_A$$
+            donde:
+            <ul>
+              <li>\(\mathcal{V}_E = \{e_1, e_2, \dots, e_M\}\): Nodos de Ecuaciones físicas (137 en nuestro corpus).</li>
+              <li>\(\mathcal{V}_Q = \{q_1, q_2, \dots, q_N\}\): Nodos de Magnitudes físicas cuantificables (30 magnitudes).</li>
+              <li>\(\mathcal{V}_C = \{c_1, c_2, \dots, c_K\}\): Constantes universales de la naturaleza (\(G, c, k_B, R, \varepsilon_0, \mu_0, e, g\)).</li>
+              <li>\(\mathcal{V}_A = \{a_1, a_2, \dots, a_P\}\): Hipótesis y supuestos de validez física (gas ideal, órbita circular, etc.).</li>
+            </ul>
+          </div>
+          <p class="treatise-p">
+            Las aristas \(\mathcal{E}\) codifican dos tipos ortogonales de relaciones:
+          </p>
+          <ol style="margin-left: 1.5rem; margin-bottom: 1.25rem; color: #cbd5e1;">
+            <li><strong>Relaciones de Participación Bipartita (\(E_{var}\)):</strong> Conectan una ecuación \(e \in \mathcal{V}_E\) con una magnitud \(q \in \mathcal{V}_Q\). Si la ecuación \(F = m \cdot a\) liga la fuerza, la masa y la aceleración, existen aristas dirigidas bidireccionales que permiten al motor determinar qué variables son conocidas y cuál puede ser aislada algebraicamente.</li>
+            <li><strong>Relaciones de Derivación Causal (\(E_{der}\)):</strong> Aristas dirigidas entre ecuaciones \(e_i \xrightarrow{derives\_to} e_j\). Por ejemplo, igualando la atracción gravitatoria newtoniana \(F = G \frac{M m}{r^2}\) con la fuerza centrípeta \(F = \frac{m v^2}{r}\), se deduce unívocamente la velocidad orbital circular \(v = \sqrt{\frac{G M}{r}}\), de la cual se deriva la Tercera Ley de Kepler \(T = 2\pi \sqrt{\frac{r^3}{G M}}\).</li>
+          </ol>
+        </section>
+
+        <section class="treatise-section">
+          <h2 class="treatise-h2">3. Álgebra Dimensional y Teorema \(\pi\) de Buckingham</h2>
+          <p class="treatise-p">
+            Toda magnitud física \(q\) en el Sistema Internacional reside en un espacio vectorial de potencias enteras sobre las siete unidades fundamentales:
+          </p>
+          $$\mathrm{dim}(q) = [\mathrm{M}]^\alpha \, [\mathrm{L}]^\beta \, [\mathrm{T}]^\gamma \, [\mathrm{I}]^\delta \, [\Theta]^\epsilon \, [\mathrm{N}]^\zeta \, [\mathrm{J}]^\eta$$
+          <p class="treatise-p">
+            Una condición de balance dimensional estricta exige que, para cualquier ecuación \(e: f(q_1, \dots, q_k) = 0\), todos los términos monomios sumados compartan el idéntico vector de coeficientes \((\alpha, \beta, \gamma, \delta, \epsilon, \zeta, \eta) \in \mathbb{R}^7\). El motor de <em>Equation Explorer</em> ejecuta una validación dimensional estricta en tiempo de carga, impidiendo deducciones erróneas entre magnitudes incompatibles.
+          </p>
+        </section>
+
+        <section class="treatise-section">
+          <h2 class="treatise-h2">4. Algoritmo de Deducción Automática y Búsqueda en Grafos</h2>
+          <p class="treatise-p">
+            Cuando vos seleccionás un conjunto de magnitudes conocidas \(\mathcal{K} \subset \mathcal{V}_Q\) y una incógnita objetivo \(q_{target}\), el motor ejecuta un algoritmo de cierre transitivo basado en <em>Forward Chaining</em> guiado por restricciones:
+          </p>
+          <div class="math-theorem-box">
+            <div class="math-theorem-title">Algoritmo de Inferencia hacia Adelante (Pseudo-código Formal)</div>
+            <pre style="font-family: var(--font-mono); font-size: 0.85rem; color: #38bdf8; overflow-x: auto;">
+1. Sea Known = K ∪ V_C (magnitudes provistas más constantes universales).
+2. Sea Calculable = ∅, Steps = [].
+3. Repetir mientras haya progreso:
+     Para cada ecuación e en V_E:
+       Sea Unknowns(e) = Vars(e) \ Known.
+       Si |Unknowns(e)| == 1:
+         Sea target = Unknowns(e)[0].
+         Known = Known ∪ {target}.
+         Calculable = Calculable ∪ {target}.
+         Registrar en Steps: e despejada para target.
+4. Si q_target ∈ Calculable:
+     Retornar sub-camino mínimo resolvente mediante Backward Tracing.
+   Sino:
+     Retornar conjunto inalcanzable.</pre>
+          </div>
+          <p class="treatise-p">
+            Fijate que este enfoque no requiere fuerza bruta: analiza la topología del grafo en tiempo lineal \(O(|\mathcal{V}_E| \cdot |\mathcal{V}_Q|)\), garantizando respuestas en sub-milisegundos en el navegador sin consumir cómputo en servidores.
+          </p>
+        </section>
+
+        <section class="treatise-section">
+          <h2 class="treatise-h2">5. Espacio de Validez e Hipótesis Físicas</h2>
+          <p class="treatise-p">
+            Ninguna ecuación física es universalmente válida sin restricciones. La ecuación del péndulo \(T = 2\pi \sqrt{L/g}\) es inexacta para ángulos superiores a 15° (\(\sin\theta \neq \theta\)); la mecánica newtoniana \(F = m \cdot a\) diverge cuando la velocidad relativa se aproxima a la velocidad de la luz (\(v \to c\)), requiriendo la formulación relativista de Lorentz (\(\mathbf{p} = \gamma m \mathbf{v}\)).
+          </p>
+          <p class="treatise-p">
+            Por ello, cada nodo de ecuación en <em>Equation Explorer</em> almacena explícitamente sus <strong>aristas de hipótesis</strong> (\(\mathcal{V}_A\)). Durante la resolución, el sistema informa qué suposiciones físicas se están aceptando tácitamente (gas ideal, transformación adiabática, masa puntual, etc.), protegiendo al ingeniero de aplicar formulaciones fuera de su rango de validez operacional.
+          </p>
+        </section>
+
+        <section class="treatise-section">
+          <h2 class="treatise-h2">6. Conclusión y Futuro de la Física Computable</h2>
+          <p class="treatise-p">
+            La integración de grafos de conocimiento, verificación dimensional y computación simbólica en el cliente abre un camino hacia sistemas de ingeniería automatizados de alta fidelidad. Vos podés utilizar esta base tanto para educación y docencia avanzada como para verificación cruzada de cálculos de ingeniería mecánica, térmica y electromagnética en plantas industriales.
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <!-- ======================================================================
+         PESTAÑA 5: CLI & SUITE PYTHON (EQX)
+         ====================================================================== -->
+    <section class="tab-panel" id="tab-cli">
+      <div class="cli-grid">
+        <!-- Terminal Web Interactiva -->
+        <div class="web-terminal-container">
+          <div class="terminal-header">
+            <div class="term-dots">
+              <span class="term-dot red"></span>
+              <span class="term-dot yellow"></span>
+              <span class="term-dot green"></span>
+            </div>
+            <span class="term-title">equation-explorer ~ eqx terminal simulator (bash/powershell)</span>
+            <span style="font-size: 0.7rem; color: var(--text-dim);">v2.0.0</span>
+          </div>
+
+          <div class="terminal-body" id="term-output">
+            <div class="term-line">
+<span class="term-brand">EQUATION EXPLORER (eqx) - Terminal Interactiva Web</span>
+Escribí <span class="term-cyan">'eqx --help'</span> para ver los comandos disponibles.
+Probá: <span class="term-green">'eqx stats'</span>, <span class="term-green">'eqx browse'</span>, <span class="term-green">'eqx solve newton.second_law a'</span>, o <span class="term-green">'eqx path newton.second_law orbital.kepler_third'</span>.
+            </div>
+          </div>
+
+          <div class="terminal-input-bar">
+            <span>$</span>
+            <input type="text" id="term-cmd-input" placeholder="eqx solve newton.second_law a" autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+
+        <!-- Documentación y Guía del Paquete Python -->
+        <div class="cli-docs-container">
+          <div class="panel-card">
+            <h3 class="panel-card-title">📦 Instalación y Uso del Paquete Python</h3>
+            <p class="treatise-p" style="font-size: 0.85rem; margin-bottom: 0.8rem;">
+              El núcleo de <em>Equation Explorer</em> está desarrollado en Python 3.10+ y provee la utilidad de línea de comandos <code>eqx</code> junto a una API orientada a objetos para integración en scripts científicos:
+            </p>
+            <div class="code-snippet"># Clonar e instalar en entorno virtual
+git clone https://github.com/lorenhey/equation-explorer.git
+cd equation-explorer
+python -m venv .venv
+source .venv/bin/activate  # En Windows: .venv\Scripts\activate
+pip install -e .</div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-card-title">🐍 API Python para Automatización</h3>
+            <div class="code-snippet">from equation_explorer.core.registry import Registry
+from equation_explorer.graph.knowledge_graph import PhysicsGraph
+from equation_explorer.solver.engine import SolverEngine
+
+# 1. Cargar y validar corpus formal
+reg = Registry()
+reg.load_from_directory("corpus")
+reg.validate()
+
+# 2. Consultar grafo de conocimiento
+graph = PhysicsGraph(reg)
+path = graph.path_between_equations(
+    "newton.second_law", 
+    "orbital.kepler_third"
+)
+print("Camino causal:", path)
+
+# 3. Solucionador algebraico y dimensional
+solver = SolverEngine(reg)
+sol = solver.solve_equation("newton.second_law", "a")
+print("a =", sol)  # Retorna [F/m]</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="main-footer">
+    <div class="footer-left">
+      <strong>Equation Explorer</strong> &bull; Laboratorio Computable de Física Matemática &bull; Loren Hey
+    </div>
+    <div class="footer-right">
+      Publicado en <a href="https://lorenhey.github.io/equation-explorer/" target="_blank">GitHub Pages</a> &bull; Código libre en <a href="https://github.com/lorenhey/equation-explorer" target="_blank">lorenhey/equation-explorer</a>
+    </div>
+  </footer>
+
+</body>
+</html>

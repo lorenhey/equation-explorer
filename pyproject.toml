@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "equation-explorer"
-version = "1.0.0"
+version = "2.0.0"
 description = "A computable mathematical knowledge graph for exploring and solving physics equations."
 authors = [
     {name = "Loren", email = "loren@example.com"}
