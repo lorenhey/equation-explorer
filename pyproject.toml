@@ -7,9 +7,16 @@ name = "equation-explorer"
 version = "2.0.0"
 description = "A computable mathematical knowledge graph for exploring and solving physics equations."
 authors = [
-    {name = "Loren", email = "loren@example.com"}
+    {name = "Loren Hey"}
 ]
 readme = "README.md"
+license = { file = "LICENSE" }
+classifiers = [
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Physics",
+]
 requires-python = ">=3.10"
 dependencies = [
     "sympy>=1.12",
